@@ -10,14 +10,13 @@ class GoogleLoginResponse
         // API Response
         // -------------------------------------
         if (config('authkit.app_mode') === 'api') {
-            $api_urls = config('authkit.api_urls');
-
+            $redirects = config('authkit.redirects.api');
             return match ($result) {
-                'success' => redirect($api_urls['oauth_success']),
-                'two_factor' => redirect($api_urls['two_factor_challenge']),
-                'invalid_google_user' => redirect($api_urls['oauth_failure'] . '?error=invalid_google_user'),
-                'oauth_failed' => redirect($api_urls['oauth_failure'] . '?error=oauth_failed'),
-                default => redirect($api_urls['oauth_failure'] . '?error=oauth_failed'),
+                'success' => redirect($redirects['oauth_success']),
+                'two_factor' => redirect($redirects['two_factor_challenge']),
+                'invalid_google_user' => redirect($redirects['oauth_failure'] . '?error=invalid_google_user'),
+                'oauth_failed' => redirect($redirects['oauth_failure'] . '?error=oauth_failed'),
+                default => redirect($redirects['oauth_failure'] . '?error=oauth_failed'),
             };
         }
 
@@ -25,12 +24,13 @@ class GoogleLoginResponse
         // -------------------------------------
         // Web Response
         // -------------------------------------
+        $redirects = config('authkit.redirects.web');
         return match ($result) {
-            'success' => redirect()->route('dashboard'),
-            'two_factor' => redirect()->route('two-factor.challenge'),
-            'invalid_google_user' => redirect()->route('login')->withErrors(['email' => 'اطلاعات حساب گوگل تأیید نشد.']),
-            'oauth_failed' => redirect()->route('login')->withErrors(['email' => 'ارتباط با گوگل ناموفق بود. لطفاً دوباره تلاش کنید.']),
-            default => redirect()->route('login')->withErrors(['email' => 'ورود با گوگل ناموفق بود. دوباره تلاش کنید.']),
+            'success' => redirect(url($redirects['login'])),
+            'two_factor' => redirect(url($redirects['two_factor_challenge'])),
+            'invalid_google_user' => redirect()->route('login.form')->withErrors(['email' => 'اطلاعات حساب گوگل تأیید نشد.']),
+            'oauth_failed' => redirect()->route('login.form')->withErrors(['email' => 'ارتباط با گوگل ناموفق بود. لطفاً دوباره تلاش کنید.']),
+            default => redirect()->route('login.form')->withErrors(['email' => 'ورود با گوگل ناموفق بود. دوباره تلاش کنید.']),
         };
     }
 }

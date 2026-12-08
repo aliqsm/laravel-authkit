@@ -9,21 +9,34 @@ class TwoFactorChallengeResponse
     // -------------------------------------
     public function expired()
     {
+        // -------------------------------------
+        // API Response
+        // -------------------------------------
         if (config('authkit.app_mode') === 'api') {
             return response()->json([
                 'message' => 'مهلت تأیید دومرحله‌ای به پایان رسیده است. لطفاً دوباره وارد حساب خود شوید.',
             ], 401);
         }
 
+
+        // -------------------------------------
+        // Web Response
+        // -------------------------------------
         return redirect()->route('login.form');
     }
 
+
+
+    
 
     // -------------------------------------
     // Show Challenge
     // -------------------------------------
     public function show()
     {
+        // -------------------------------------
+        // API Response
+        // -------------------------------------
         if (config('authkit.app_mode') === 'api') {
             return response()->json([
                 'data' => [
@@ -32,8 +45,15 @@ class TwoFactorChallengeResponse
             ]);
         }
 
+
+        // -------------------------------------
+        // Web Response
+        // -------------------------------------
         return view('authkit::auth.2fa-challenge');
     }
+
+
+
 
 
     // -------------------------------------
@@ -41,6 +61,9 @@ class TwoFactorChallengeResponse
     // -------------------------------------
     public function verify()
     {
+        // -------------------------------------
+        // API Response
+        // -------------------------------------
         if (config('authkit.app_mode') === 'api') {
             return response()->json([
                 'message' => 'ورود دومرحله‌ای با موفقیت انجام شد.',
@@ -50,6 +73,10 @@ class TwoFactorChallengeResponse
             ]);
         }
 
+
+        // -------------------------------------
+        // Web Response
+        // -------------------------------------
         return response()->json([
             'message' => 'ورود با موفقیت انجام شد.',
             'data' => [

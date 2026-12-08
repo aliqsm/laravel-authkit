@@ -8,6 +8,9 @@ class LoginResponse
 {
     public function toResponse(Request $request, string $result)
     {
+        // -------------------------------------
+        // API Response
+        // -------------------------------------
         if (config('authkit.app_mode') === 'api') {
             $nextStep = match ($result) {
                 'two_factor' => 'two-factor-challenge-form',
@@ -22,9 +25,13 @@ class LoginResponse
             ]);
         }
 
+
+        // -------------------------------------
+        // Web Response
+        // -------------------------------------
         $redirect = match ($result) {
-            'two_factor' => route('two-factor.challenge'),
-            'success' => route('dashboard'),
+            'two_factor' => url(config('authkit.redirects.web.two_factor_challenge')),
+            'success' => url(config('authkit.redirects.web.login')),
         };
 
         return response()->json([

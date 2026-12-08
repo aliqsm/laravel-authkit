@@ -33,7 +33,7 @@ class ResetPasswordRequest extends FormRequest
                 'string',
                 'max:255',
                 'confirmed',
-                // Password::min(8)->letters()->mixedCase()->numbers(), // => شروع بشه min حتما باید از
+                Password::min(8)->letters()->mixedCase()->numbers()->symbols()
             ],
         ];
     }

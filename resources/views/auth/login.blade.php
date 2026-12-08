@@ -1,8 +1,7 @@
 @extends('authkit::layouts.auth')
 @section('page_title', 'ورود')
 
-@vite(['resources/js/auth/login.js'], 'vendor/authkit/build')
-
+@authkitVite(['resources/js/auth/login.js'])
 
 
 @section('content')
@@ -17,7 +16,7 @@
 
             <div class="position-relative">
                 <label class="form-group rounded-3 fw-light p-14 d-flex align-items-center justify-content-between gap-2">
-                    <input type="email" name="email" class="form-control rounded-0 border-0 p-0" placeholder=" " value="reza@gmail.com" required autocomplete="off" autofocus>
+                    <input type="email" name="email" class="form-control rounded-0 border-0 p-0" placeholder=" " value="" required autocomplete="off" autofocus>
                     <span class="form-label text-secondary fw-light fs-13">نام کاربری</span>
                     <x-authkit::icons.user-icon3 color="var(--secondary)" />
                 </label>
@@ -26,7 +25,7 @@
 
             <div class="position-relative mt-20 mt-md-400">
                 <label class="form-group rounded-3 fw-light p-14 d-flex align-items-center justify-content-between gap-2">
-                    <input type="password" name="password" class="form-control rounded-0 border-0 p-0" placeholder=" " value="00" required autocomplete="off">
+                    <input type="password" name="password" class="form-control rounded-0 border-0 p-0" placeholder=" " value="" required autocomplete="off">
                     <span class="form-label text-secondary fw-light fs-13">گذرواژه</span>
                     <x-authkit::icons.lock-icon color="var(--secondary)" />
                 </label>

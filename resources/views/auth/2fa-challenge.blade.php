@@ -1,7 +1,7 @@
 @extends('authkit::layouts.auth')
 @section('page_title', 'تأیید ورود دو مرحله‌ای')
 
-@vite(['resources/js/auth/two-factor-challenge.js'], 'vendor/authkit/build')
+@authkitVite(['resources/js/auth/two-factor-challenge.js'])
 
 
 @section('content')

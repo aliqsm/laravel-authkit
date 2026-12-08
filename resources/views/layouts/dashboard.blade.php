@@ -8,7 +8,8 @@
     <title>{{ env('APP_NAME') }}</title>
     <meta name="theme-color" content="#5867dd">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    @vite(['resources/css/app.css', 'resources/js/app.js', 'resources/js/auth/logout.js'], 'vendor/authkit/build')
+    <link rel="shortcut icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
+    @authkitVite(['resources/css/app.css', 'resources/js/app.js', 'resources/js/auth/logout.js'])
     @include('authkit::components.font')
 </head>
 

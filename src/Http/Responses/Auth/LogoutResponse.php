@@ -8,12 +8,23 @@ class LogoutResponse
 {
     public function toResponse(Request $request)
     {
+        // -------------------------------------
+        // API Response
+        // -------------------------------------
+        if (config('authkit.app_mode') === 'api') {
+            return response()->json([
+                'message' => 'خروج از حساب موفقیت‌آمیز بود.',
+            ]);
+        }
+
+        
+        // -------------------------------------
+        // Web Response
+        // -------------------------------------
         return response()->json([
             'message' => 'خروج از حساب موفقیت‌آمیز بود.',
             'data' => [
-                'redirect' => config('authkit.app_mode') === 'api'
-                    ? null
-                    : route('login'),
+                'redirect' => url(config('authkit.redirects.web.logout')),
             ],
         ]);
     }

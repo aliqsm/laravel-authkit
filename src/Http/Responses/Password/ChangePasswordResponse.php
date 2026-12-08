@@ -8,6 +8,9 @@ class ChangePasswordResponse
 {
     public function toResponse(Request $request)
     {
+        // -------------------------------------
+        // API Response
+        // -------------------------------------
         if (config('authkit.app_mode') === 'api') {
             return response()->json([
                 'message' => 'رمز عبور با موفقیت تغییر یافت.',
@@ -17,6 +20,10 @@ class ChangePasswordResponse
             ]);
         }
 
+
+        // -------------------------------------
+        // Web Response
+        // -------------------------------------
         return response()->json([
             'message' => 'رمز عبور با موفقیت تغییر یافت.',
             'data' => [

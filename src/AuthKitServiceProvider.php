@@ -4,6 +4,7 @@ namespace Aliqsm\LaravelAuthkit;
 
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Foundation\Vite;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\RateLimiter;
@@ -13,11 +14,28 @@ class AuthKitServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->mergeConfigFrom(__DIR__ . '/../config/authkit.php', 'authkit');
+
+        // -------------------------------------
+        // Independent Vite Instance
+        // -------------------------------------
+        $this->app->singleton('authkit.vite', function () {
+            return (new Vite)
+                ->useHotFile(storage_path('authkit-vite.hot'))
+                ->useBuildDirectory('vendor/authkit/build');
+        });
     }
 
 
     public function boot(): void
     {
+        // -------------------------------------
+        // Vite Directive
+        // -------------------------------------
+        Blade::directive('authkitVite', function ($expression) {
+            return "<?php echo app('authkit.vite')({$expression}); ?>";
+        });
+
+
         // -------------------------------------
         // Config
         // -------------------------------------

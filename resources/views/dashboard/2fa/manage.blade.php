@@ -2,7 +2,7 @@
 
 @section('page_title', 'کدهای بازیابی تأیید دو مرحله‌ای')
 
-@vite(['resources/js/dashboard/regenerate-recovery-codes.js', 'resources/js/dashboard/disable-two-factor.js'], 'vendor/authkit/build')
+@authkitVite(['resources/js/dashboard/regenerate-recovery-codes.js', 'resources/js/dashboard/disable-two-factor.js'])
 
 @section('content')
 

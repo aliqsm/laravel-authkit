@@ -3,7 +3,7 @@
         <h1 class="fw-bold">نصب و راه‌اندازی</h1>
     </div>
 
-    <section class="mb-5">
+    <section>
         <h4 class="fw-bold mb-3">پیش‌نیازها</h4>
         <p class="text-secondary lh-lg">
             پیش از نصب، مطمئن شوید محیط توسعه شما شرایط زیر را دارد:
@@ -15,7 +15,7 @@
         </ul>
     </section>
 
-    <section class="mb-5">
+    <section style="margin-top: 100px;">
         <h4 class="fw-bold mb-3">۱. نصب پکیج</h4>
         <p class="text-secondary lh-lg">
             برای نصب AuthKit، دستور زیر را در ترمینال و در مسیر پروژه Laravel خود اجرا کنید:
@@ -26,7 +26,7 @@
         </p>
     </section>
 
-    <section class="mb-5">
+    <section style="margin-top: 100px;">
         <h4 class="fw-bold mb-3">۲. انتشار فایل تنظیمات</h4>
         <p class="text-secondary lh-lg">
             برای انتشار فایل تنظیمات AuthKit در پروژه خود، دستور زیر را اجرا کنید:
@@ -37,7 +37,7 @@
         </p>
     </section>
 
-    <section class="mb-5">
+    <section style="margin-top: 100px;">
         <h4 class="fw-bold mb-3">۳. انتخاب حالت اجرا</h4>
         <p class="text-secondary lh-lg">
             در فایل <code>config/authkit.php</code>، مقدار <code>app_mode</code> را بر اساس نوع رابط کاربری پروژه تنظیم کنید:
@@ -52,7 +52,7 @@
         </p>
     </section>
 
-    <section class="mb-5">
+    <section style="margin-top: 100px;">
         <h4 class="fw-bold mb-3">۴. اتصال مدل User</h4>
         <p class="text-secondary lh-lg">
             برای استفاده از قابلیت‌های AuthKit، کافی است Trait پکیج را به مدل User پروژه خود اضافه کنید:
@@ -69,7 +69,7 @@ class User extends Authenticatable
     </section>
 
 
-    <section class="mb-5">
+    <section style="margin-top: 100px;">
         <h4 class="fw-bold mb-3">۵. انتشار فایل‌های Build</h4>
         <p class="text-secondary lh-lg">
             از آنجا که AuthKit دارای صفحات آماده با رابط کاربری اختصاصی است، برای نمایش صحیح استایل‌ها و عملکرد بخش‌های تعاملی این صفحات در حالت <code>web</code>، باید فایل‌های Build پکیج را در پروژه خود منتشر کنید:
@@ -82,7 +82,7 @@ class User extends Authenticatable
 
 
 
-    <section class="mb-5">
+    <section style="margin-top: 100px;">
         <h4 class="fw-bold mb-3">۶. اجرای Migrationها</h4>
         <p class="text-secondary lh-lg">
             AuthKit برای ذخیره اعلان‌های کاربران از جدول <code>notifications</code> لاراول استفاده می‌کند. اگر جدول <code>notifications</code> از قبل در پروژه شما وجود دارد، کافی است دستور زیر را اجرا کنید:
@@ -96,7 +96,7 @@ php artisan migrate</code></pre>
     </section>
 
 
-<section class="mb-5">
+<section style="margin-top: 100px;">
     <h4 class="fw-bold mb-3">۷. تنظیم و اجرای صف (Queue)</h4>
 
     <p class="text-secondary lh-lg">

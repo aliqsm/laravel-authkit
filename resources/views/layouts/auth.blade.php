@@ -5,11 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="theme-color" content="#5867dd">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-    <link rel="shortcut icon" href="{{ asset('assets/media/image/favicon.png') }}">
     <title>@yield('page_title')</title>
-
-    @vite(['resources/css/app.css', 'resources/js/app.js'], 'vendor/authkit/build')
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <link rel="shortcut icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
+    @authkitVite(['resources/css/app.css','resources/js/app.js'])
     @include('authkit::components.font')
 </head>
 

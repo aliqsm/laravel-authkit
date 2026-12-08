@@ -22,7 +22,7 @@ class ChangePasswordRequest extends FormRequest
                 'string',
                 'max:255',
                 'confirmed',
-                // Password::min(8)->letters()->mixedCase()->numbers(),
+                Password::min(8)->letters()->mixedCase()->numbers()->symbols(),
             ],
         ];
     }

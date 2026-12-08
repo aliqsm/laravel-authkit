@@ -5,7 +5,7 @@
 @extends('authkit::layouts.dashboard')
 @section('page_title', 'نشست‌ها')
 
-@vite(['resources/js/dashboard/terminate-other-sessions.js'], 'vendor/authkit/build')
+@authkitVite(['resources/js/dashboard/terminate-other-sessions.js'])
 
 @section('content')
 

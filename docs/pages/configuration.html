@@ -3,7 +3,7 @@
         <h1 class="fw-bold">پیکربندی</h1>
     </div>
 
-    <section class="mb-5">
+    <section>
         <h4 class="fw-bold mb-3">فایل تنظیمات</h4>
         <p class="text-secondary lh-lg">
             تنظیمات AuthKit در فایل زیر قرار دارند:
@@ -15,7 +15,7 @@
         <pre class="bg-dark text-light rounded-3 p-3"><code>php artisan vendor:publish --tag=authkit-config</code></pre>
     </section>
 
-    <section class="mb-5">
+    <section style="margin-top: 100px;">
         <h4 class="fw-bold mb-3">حالت اجرا</h4>
         <p class="text-secondary lh-lg">
             با استفاده از گزینه <code>app_mode</code> می‌توانید حالت اجرای AuthKit را مشخص کنید:
@@ -32,24 +32,109 @@
     </section>
 
 
-    <section class="mb-5">
-        <h4 class="fw-bold mb-3">تنظیم آدرس‌های انتقال در حالت API</h4>
-        <p class="text-secondary lh-lg">
-            اگر حالت اجرای AuthKit را روی <code>api</code> قرار داده‌اید، باید آدرس مقصد هر یک از مراحل زیر را در بخش <code>api_urls</code> مشخص کنید:
-        </p>
-        <pre class="bg-dark text-light rounded-3 p-3"><code>'api_urls' => [
-    'oauth_success' => env('AUTHKIT_URL_OAUTH_SUCCESS'),
-    'oauth_failure' => env('AUTHKIT_URL_OAUTH_FAILURE'),
-    'two_factor_challenge' => env('AUTHKIT_URL_TWO_FACTOR_CHALLENGE'),
-    'password_reset' => env('AUTHKIT_URL_PASSWORD_RESET'),
-    'email_verification' => env('AUTHKIT_URL_EMAIL_VERIFICATION'),
-],</code></pre>
-        <p class="text-secondary lh-lg">
-            آدرس‌ها از طریق متغیرهای محیطی در فایل <code>.env</code> تنظیم می‌شوند و مشخص می‌کنند کاربر پس از هر یک از این مراحل به کدام صفحه در Frontend منتقل شود.
-        </p>
-    </section>
 
-    <section class="mb-5">
+
+<section style="margin-top: 100px;">
+    <h4 class="fw-bold mb-3">تنظیمات فونت</h4>
+    <p class="text-secondary lh-lg">
+        AuthKit از فونت دلخواه پروژه برای نمایش صفحات در حالت Web و قالب ایمیل‌ها در هر دو حالت Web و API استفاده می‌کند. برای تنظیم فونت، خانواده فونت، فونت‌های جایگزین و مسیر فایل‌های فونت با وزن‌های مختلف را در
+        بخش <code>font</code> مشخص کنید:
+    </p>
+
+    <pre class="bg-dark text-light rounded-3 p-3"><code>'font' => [
+    'family' => 'ExampleFont',
+    'fallback' => 'Tahoma, Arial, sans-serif',
+    'weights' => [
+        400 => 'fonts/example-font/ExampleFont-Regular.woff2',
+        500 => 'fonts/example-font/ExampleFont-Medium.woff2',
+        700 => 'fonts/example-font/ExampleFont-Bold.woff2',
+    ],
+],</code></pre>
+
+    <p class="text-secondary lh-lg">
+        فایل‌های فونت باید در مسیرهای مشخص‌شده داخل پوشه <code>public</code> پروژه قرار داشته باشند. مسیرها باید نسبت به پوشه <code>public</code> نوشته شوند؛ بنابراین نیازی به قرار دادن <code>public/</code> در ابتدای مسیر نیست.
+    </p>
+</section>
+
+
+
+
+
+<section style="margin-top: 100px;">
+    <h4 class="fw-bold mb-3">تنظیم مسیرهای انتقال (Redirects)</h4>
+
+    <p class="text-secondary lh-lg">
+        در بخش <code>redirects</code> می‌توانید مقصد انتقال کاربران را در فرایندهای مختلف احراز هویت مشخص کنید. این مسیرها بسته به حالت انتخاب‌شده در تنظیمات AuthKit، در بخش <code>web</code> یا <code>api</code> تعریف می‌شوند.
+    </p>
+
+    <h6 class="fw-bold mt-4">حالت Web</h6>
+
+    <p class="text-secondary lh-lg">
+        در حالت <code>web</code>، مسیر صفحات موردنظر را در بخش <code>redirects.web</code> فایل <code>config/authkit.php</code> مشخص کنید. این مقادیر باید به‌صورت مسیر نسبی و با علامت <code>/</code> در ابتدای مسیر نوشته شوند.
+    </p>
+
+    <pre class="bg-dark text-light rounded-3 p-3"><code>'web' => [
+    'login' => '/dashboard',
+    'logout' => '/login',
+    'two_factor_challenge' => '/two-factor/challenge',
+    'email_verification' => '/dashboard',
+],</code></pre>
+
+    <ul class="text-secondary lh-lg">
+        <li><code>login</code>: مسیر انتقال کاربر پس از ورود موفق.</li>
+        <li><code>logout</code>: مسیر انتقال کاربر پس از خروج از حساب.</li>
+        <li><code>two_factor_challenge</code>: مسیر صفحه تأیید دومرحله‌ای.</li>
+        <li><code>email_verification</code>: مسیر انتقال کاربر پس از تأیید موفق ایمیل یا در صورت تأیید بودن ایمیل از قبل.</li>
+    </ul>
+
+    <h6 class="fw-bold mt-4">حالت API</h6>
+
+    <p class="text-secondary lh-lg">
+        در حالت <code>api</code>، از آنجا که رابط کاربری پروژه به‌صورت مستقل و با فریم‌ورک‌هایی مانند React یا Vue پیاده‌سازی شده است، باید آدرس کامل صفحات Frontend را در بخش <code>redirects.api</code> مشخص کنید.
+    </p>
+
+    <p class="text-secondary lh-lg">
+        این آدرس‌ها برای انتقال کاربر از Backend به صفحات مشخص‌شده در Frontend استفاده می‌شوند. بنابراین باید آدرس کامل صفحه، شامل پروتکل و دامنه، وارد شود؛ برای مثال:
+        <code>https://example.com</code>.
+    </p>
+
+    <pre class="bg-dark text-light rounded-3 p-3"><code>'api' => [
+    'oauth_success' => '',
+    'oauth_failure' => '',
+    'two_factor_challenge' => '',
+    'password_reset' => '',
+    'email_verification' => '',
+],</code></pre>
+
+    <ul class="text-secondary lh-lg">
+        <li>
+            <code>oauth_success</code>: آدرس صفحه‌ای که کاربر پس از ورود موفق با حساب Google به آن منتقل می‌شود.
+        </li>
+        <li>
+            <code>oauth_failure</code>: آدرس صفحه‌ای که کاربر در صورت ناموفق بودن ورود با حساب Google به آن منتقل می‌شود. اطلاعات خطا نیز به‌صورت پارامتر <code>error</code> به آدرس اضافه می‌شود.
+        </li>
+        <li>
+            <code>two_factor_challenge</code>: آدرس صفحه تأیید دومرحله‌ای که کاربر هنگام نیاز به تکمیل فرایند احراز هویت دومرحله‌ای، از طریق ورود با Google به آن منتقل می‌شود.
+        </li>
+        <li>
+            <code>password_reset</code>: آدرس صفحه بازیابی رمز عبور در Frontend. مسیر توکن و ایمیل کاربر به‌صورت خودکار به این آدرس اضافه می‌شوند تا کاربر بتواند رمز عبور خود را تغییر دهد.
+        </li>
+        <li>
+            <code>email_verification</code>: آدرس صفحه‌ای که کاربر پس از تأیید ایمیل به آن منتقل می‌شود. وضعیت تأیید نیز به‌صورت پارامتر <code>status</code> به آدرس اضافه می‌شود.
+        </li>
+    </ul>
+
+    <p class="text-secondary lh-lg">
+        برای مثال، اگر آدرس صفحه بازیابی رمز عبور در Frontend برابر با <code>https://example.com/reset-password</code> باشد، AuthKit اطلاعات مربوط به توکن و ایمیل را به‌صورت خودکار به آن اضافه می‌کند.
+    </p>
+
+    <p class="text-secondary lh-lg">
+        توجه داشته باشید که مقادیر این بخش باید آدرس کامل صفحات Frontend باشند، نه آدرس Endpointهای API. همچنین این آدرس‌ها فقط برای فرایندهایی استفاده می‌شوند که نیاز به انتقال مرورگر کاربر به Frontend دارند؛ پاسخ‌های JSON مربوط به ورود و ثبت‌نام معمولی از این تنظیمات استفاده نمی‌کنند.
+    </p>
+</section>
+
+
+    <section style="margin-top: 100px;">
         <h4 class="fw-bold mb-3">مدیریت قابلیت‌ها</h4>
         <p class="text-secondary lh-lg">
             در بخش <code>features</code> می‌توانید هر یک از قابلیت‌های اختیاری AuthKit را متناسب با نیاز پروژه فعال یا غیرفعال کنید:
@@ -69,16 +154,16 @@
     </section>
 
 
-    <section class="mb-5">
+    <section style="margin-top: 100px;">
         <h4 class="fw-bold mb-3">تنظیمات احراز هویت دومرحله‌ای</h4>
         <p class="text-secondary lh-lg">
             در بخش <code>two_factor</code> می‌توانید تنظیمات مربوط به احراز هویت دومرحله‌ای را مطابق نیاز پروژه خود تغییر دهید:
         </p>
         <pre class="bg-dark text-light rounded-3 p-3"><code>'two_factor' => [
-    'challenge_expire_minutes' => (int) env('TWO_FACTOR_CHALLENGE_EXPIRE_MINUTES', 10),
-    'setup_expire_minutes' => (int) env('TWO_FACTOR_SETUP_EXPIRE_MINUTES', 10),
-    'recovery_code_length' => (int) env('TWO_FACTOR_RECOVERY_CODE_LENGTH', 12),
-    'recovery_codes_count' => (int) env('TWO_FACTOR_RECOVERY_CODES_COUNT', 6),
+    'challenge_expire_minutes' => 10,
+    'setup_expire_minutes' => 10,
+    'recovery_code_length' => 12,
+    'recovery_codes_count' => 6,
 ],</code></pre>
         <ul class="text-secondary lh-lg">
             <li><code>challenge_expire_minutes</code>: مدت اعتبار مرحله تأیید دومرحله‌ای.</li>
@@ -89,7 +174,7 @@
     </section>
 
 
-    <section class="mb-5">
+    <section style="margin-top: 100px;">
         <h4 class="fw-bold mb-3">محدودسازی درخواست‌ها (Rate Limiting)</h4>
         <p class="text-secondary lh-lg">
             در بخش <code>rate_limits</code> می‌توانید تعداد درخواست‌های مجاز و مدت زمان محدودیت را برای بخش‌های مختلف AuthKit مشخص کنید. محدودیت‌ها بر اساس IP، ایمیل یا کاربر اعمال می‌شوند:
@@ -118,27 +203,28 @@
 
 
 
-    <section class="mb-5">
-    <h4 class="fw-bold mb-3">تنظیمات صف (Queue)</h4>
+    <section style="margin-top: 100px;">
+        <h4 class="fw-bold mb-3">تنظیمات صف (Queue)</h4>
 
-    <p class="text-secondary lh-lg">
-        AuthKit برای پردازش ایمیل‌ها و اعلان‌های امنیتی از سیستم صف (Queue) لاراول استفاده می‌کند. نوع اتصال صف از طریق متغیر <code>QUEUE_CONNECTION</code> در فایل <code>.env</code> مشخص می‌شود:
-    </p>
+        <p class="text-secondary lh-lg">
+            AuthKit برای پردازش ایمیل‌ها و اعلان‌های امنیتی از سیستم صف (Queue) لاراول استفاده می‌کند. نوع اتصال صف از طریق متغیر <code>QUEUE_CONNECTION</code> در فایل <code>.env</code> مشخص می‌شود:
+        </p>
 
-    <pre class="bg-dark text-light rounded-3 p-3"><code>QUEUE_CONNECTION=database</code></pre>
+        <pre class="bg-dark text-light rounded-3 p-3"><code>QUEUE_CONNECTION=database</code></pre>
 
-    <p class="text-secondary lh-lg">
-        لاراول از اتصال‌های مختلفی مانند <code>database</code>، <code>redis</code> و <code>sync</code> پشتیبانی می‌کند. تنظیمات هر اتصال در فایل <code>config/queue.php</code> قرار دارد و می‌توانید آن‌ها را متناسب با زیرساخت پروژه خود تغییر دهید.
-    </p>
+        <p class="text-secondary lh-lg">
+            لاراول از اتصال‌های مختلفی مانند <code>database</code>، <code>redis</code> و <code>sync</code> پشتیبانی می‌کند. تنظیمات هر اتصال در فایل <code>config/queue.php</code> قرار دارد و می‌توانید آن‌ها را متناسب با
+            زیرساخت پروژه خود تغییر دهید.
+        </p>
 
-    <p class="text-secondary lh-lg">
-        برای پردازش کارهای صف، باید یک Queue Worker فعال باشد. جزئیات ایجاد جدول صف و اجرای Worker در بخش <a href="?page=installation" data-page="installation">نصب و راه‌اندازی</a> توضیح داده شده است.
-    </p>
-</section>
+        <p class="text-secondary lh-lg">
+            برای پردازش کارهای صف، باید یک Queue Worker فعال باشد. جزئیات ایجاد جدول صف و اجرای Worker در بخش <a href="?page=installation" data-page="installation">نصب و راه‌اندازی</a> توضیح داده شده است.
+        </p>
+    </section>
 
 
 
-    <section class="mb-5">
+    <section style="margin-top: 100px;">
         <h4 class="fw-bold mb-3">سفارشی‌سازی فایل‌ها</h4>
         <p class="text-secondary lh-lg">
             فایل‌های View و Assetهای AuthKit به‌صورت پیش‌فرض داخل پکیج باقی می‌مانند و برای استفاده معمول نیازی به انتشار آن‌ها ندارید. اگر قصد تغییر یا شخصی‌سازی این فایل‌ها را دارید، می‌توانید آن‌ها را به پروژه خود
@@ -157,29 +243,6 @@
         </p>
         <pre class="bg-dark text-light rounded-3 p-3"><code>php artisan vendor:publish --tag=authkit-assets</code></pre>
     </section>
-
-
-    <section class="mb-5">
-        <h4 class="fw-bold mb-3">تنظیمات فونت</h4>
-        <p class="text-secondary lh-lg">
-            AuthKit از فونت دلخواه پروژه برای نمایش صفحات در حالت Web و قالب ایمیل‌ها در هر دو حالت Web و API استفاده می‌کند. برای تنظیم فونت، خانواده فونت، فونت‌های جایگزین و مسیر فایل‌های فونت با وزن‌های مختلف را در
-            بخش <code>font</code> مشخص کنید:
-        </p>
-        <pre class="bg-dark text-light rounded-3 p-3"><code>'font' => [
-    'family' => 'ExampleFont',
-    'fallback' => 'Tahoma, Arial, sans-serif',
-    'weights' => [
-        400 => 'fonts/example-font/ExampleFont-Regular.woff2',
-        500 => 'fonts/example-font/ExampleFont-Medium.woff2',
-        700 => 'fonts/example-font/ExampleFont-Bold.woff2',
-    ],
-],</code></pre>
-        <p class="text-secondary lh-lg">
-            فایل‌های فونت باید در مسیرهای مشخص‌شده در پروژه قرار داشته باشند. نام فونت، فونت‌های جایگزین و وزن‌های موردنیاز را متناسب با فونت مورد استفاده خود تنظیم کنید.
-        </p>
-    </section>
-
-
 
 
     <div class="border-top mt-5 pt-4 d-flex justify-content-between">

@@ -31,8 +31,8 @@ class RegisterRequest extends FormRequest
                 'required',
                 'max:255',
                 'confirmed',
-                // Password::min(8)->letters()->mixedCase()->numbers(), // => شروع بشه min حتما باید از
-                // ->mixedCase()->symbols()
+                Password::min(8)->letters()->mixedCase()->numbers()->symbols(), // => شروع بشه min حتما باید از
+           
             ],
         ];
     }

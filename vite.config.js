@@ -36,6 +36,8 @@ export default defineConfig({
                 'resources/js/dashboard/terminate-other-sessions.js',
             ],
             buildDirectory: 'build',
+            hotFile: 'storage/authkit-vite.hot',
+            buildDirectory: 'vendor/authkit/build',
         }),
     ],
 

@@ -76,6 +76,9 @@ class TwoFactorManagementResponse
     // -------------------------------------
     public function disable()
     {
+        // -------------------------------------
+        // API Response
+        // -------------------------------------
         if (config('authkit.app_mode') === 'api') {
             return response()->json([
                 'message' => 'تأیید دومرحله‌ای با موفقیت غیرفعال شد.',
@@ -85,6 +88,10 @@ class TwoFactorManagementResponse
             ]);
         }
 
+
+        // -------------------------------------
+        // Web Response
+        // -------------------------------------
         return response()->json([
             'message' => 'تأیید دومرحله‌ای با موفقیت غیرفعال شد.',
             'data' => [

@@ -1,7 +1,7 @@
 @extends('authkit::layouts.dashboard')
 @section('page_title', 'تغییر گذرواژه')
 
-@vite(['resources/js/dashboard/change-password.js'], 'vendor/authkit/build')
+@authkitVite(['resources/js/dashboard/change-password.js'])
 
 
 

@@ -2,7 +2,7 @@
 @section('page_title', 'ویرایش حساب')
 
 
-@vite('resources/js/dashboard/update-profile.js', 'vendor/authkit/build')
+@authkitVite('resources/js/dashboard/update-profile.js')
 
 
 @section('content')

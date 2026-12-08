@@ -6,6 +6,9 @@ class UserSessionsResponse
 {
     public function toResponse($sessions)
     {
+        // -------------------------------------
+        // API Response
+        // -------------------------------------
         if (config('authkit.app_mode') === 'api') {
             return response()->json([
                 'data' => [
@@ -13,8 +16,12 @@ class UserSessionsResponse
                 ],
             ]);
         }
+        
 
-        return view('authkit::sessions.index', [
+        // -------------------------------------
+        // Web Response
+        // -------------------------------------
+        return view('authkit::dashboard.sessions.index', [
             'sessions' => $sessions,
         ]);
     }

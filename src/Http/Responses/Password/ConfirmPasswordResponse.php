@@ -8,6 +8,9 @@ class ConfirmPasswordResponse
 {
     public function toResponse(Request $request)
     {
+        // -------------------------------------
+        // API Response
+        // -------------------------------------
         if (config('authkit.app_mode') === 'api') {
             return response()->json([
                 'message' => 'تأیید هویت با موفقیت انجام شد.',
@@ -17,6 +20,10 @@ class ConfirmPasswordResponse
             ]);
         }
 
+
+        // -------------------------------------
+        // Web Response
+        // -------------------------------------
         return response()->json([
             'message' => 'تأیید هویت با موفقیت انجام شد.',
             'data' => [

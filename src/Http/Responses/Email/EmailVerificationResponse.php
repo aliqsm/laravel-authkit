@@ -23,9 +23,9 @@ class EmailVerificationResponse
                 ],
             ]);
         }
-
+        
         if ($verified) {
-            return redirect()->route('dashboard');
+            return redirect(url(config('authkit.redirects.web.email_verification')));
         }
 
         return view('authkit::auth.verify-email');
@@ -60,11 +60,10 @@ class EmailVerificationResponse
     public function verifyEmail(bool $alreadyVerified)
     {
         if (config('authkit.app_mode') === 'api') {
-            $url = rtrim(config('authkit.api_urls.email_verification'), '/');
-
+            $url = rtrim(config('authkit.redirects.api.email_verification'), '/');
             return redirect($url . '?status=' . ($alreadyVerified ? 'already' : 'success'));
         }
 
-        return redirect()->route('dashboard');
+        return redirect(url(config('authkit.redirects.web.email_verification')));
     }
 }

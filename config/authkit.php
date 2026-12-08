@@ -9,14 +9,41 @@ return [
 
 
     // -------------------------------------
-    // API Redirect URLs (Set in API mode)
+    // Font
     // -------------------------------------
-    'api_urls' => [
-        'oauth_success' => env('AUTHKIT_URL_OAUTH_SUCCESS'),
-        'oauth_failure' => env('AUTHKIT_URL_OAUTH_FAILURE'),
-        'two_factor_challenge' => env('AUTHKIT_URL_TWO_FACTOR_CHALLENGE'),
-        'password_reset' => env('AUTHKIT_URL_PASSWORD_RESET'),
-        'email_verification' => env('AUTHKIT_URL_EMAIL_VERIFICATION'),
+    'font' => [
+        'family' => 'ExampleFont',
+        'fallback' => 'Tahoma, Arial, sans-serif',
+        'weights' => [
+            400 => 'fonts/example-font/ExampleFont-Regular.woff2',
+            500 => 'fonts/example-font/ExampleFont-Medium.woff2',
+            700 => 'fonts/example-font/ExampleFont-Bold.woff2',
+        ],
+    ],
+
+
+    // -------------------------------------
+    // Redirects
+    // -------------------------------------
+    'redirects' => [
+
+        // web redirects
+        'web' => [
+            'login' => '/dashboard',
+            'logout' => '/login',
+            'two_factor_challenge' => '/two-factor/challenge',
+            'email_verification' => '/dashboard',
+        ],
+
+        // api redirect URLs
+        'api' => [
+            'oauth_success' => '',
+            'oauth_failure' => '',
+            'two_factor_challenge' => '',
+            'password_reset' => '',
+            'email_verification' => '',
+        ],
+
     ],
 
 
@@ -39,10 +66,10 @@ return [
     // 2FA Authentication
     // -------------------------------------
     'two_factor' => [
-        'challenge_expire_minutes' => (int) env('TWO_FACTOR_CHALLENGE_EXPIRE_MINUTES', 10),
-        'setup_expire_minutes' => (int) env('TWO_FACTOR_SETUP_EXPIRE_MINUTES', 10),
-        'recovery_code_length' => (int) env('TWO_FACTOR_RECOVERY_CODE_LENGTH', 12),
-        'recovery_codes_count' => (int) env('TWO_FACTOR_RECOVERY_CODES_COUNT', 6),
+        'challenge_expire_minutes' => 10,
+        'setup_expire_minutes' => 10,
+        'recovery_code_length' => 12,
+        'recovery_codes_count' => 6,
     ],
 
 
@@ -129,21 +156,6 @@ return [
         'authkit_terminate_sessions' => [
             'ip' => ['max_attempts' => 10, 'decay_minutes' => 1],
             'user' => ['max_attempts' => 5, 'decay_minutes' => 1],
-        ],
-    ],
-
-
-
-    // -------------------------------------
-    // Font
-    // -------------------------------------
-    'font' => [
-        'family' => 'ExampleFont',
-        'fallback' => 'Tahoma, Arial, sans-serif',
-        'weights' => [
-            400 => 'fonts/example-font/ExampleFont-Regular.woff2',
-            500 => 'fonts/example-font/ExampleFont-Medium.woff2',
-            700 => 'fonts/example-font/ExampleFont-Bold.woff2',
         ],
     ],
 ];

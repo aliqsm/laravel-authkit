@@ -8,6 +8,9 @@ class SecurityActivitiesResponse
 {
     public function toResponse(Collection $activities)
     {
+        // -------------------------------------
+        // API Response
+        // -------------------------------------
         if (config('authkit.app_mode') === 'api') {
             return response()->json([
                 'data' => [
@@ -16,6 +19,10 @@ class SecurityActivitiesResponse
             ]);
         }
 
+        
+        // -------------------------------------
+        // Web Response
+        // -------------------------------------
         return view('authkit::security-activities.index', [
             'activities' => $activities,
         ]);

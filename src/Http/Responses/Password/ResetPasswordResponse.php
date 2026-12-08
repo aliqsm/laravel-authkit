@@ -10,6 +10,9 @@ class ResetPasswordResponse
     {
         $message = 'گذرواژه شما با موفقیت تغییر کرد.';
 
+        // -------------------------------------
+        // API Response
+        // -------------------------------------
         if (config('authkit.app_mode') === 'api') {
             return response()->json([
                 'message' => $message,
@@ -19,6 +22,10 @@ class ResetPasswordResponse
             ]);
         }
 
+
+        // -------------------------------------
+        // Web Response
+        // -------------------------------------
         return response()->json([
             'message' => $message,
             'data' => [

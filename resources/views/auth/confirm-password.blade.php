@@ -1,7 +1,7 @@
 @extends('authkit::layouts.auth')
 @section('page_title', 'تأیید رمز عبور')
 
-@vite(['resources/js/auth/confirm-password.js'], 'vendor/authkit/build')
+@authkitVite(['resources/js/auth/confirm-password.js'])
 
 
 
