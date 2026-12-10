@@ -1,0 +1,1 @@
+import{i}from"./auth-form-BWqooN3F.js";import"./notify-B3vYytnj.js";i({formId:"edit-profile-form",submitBtnId:"submit-edit-profile-form",successMessage:"اطلاعات پروفایل با موفقت تغییر یافت.",actionDelay:2e3});
