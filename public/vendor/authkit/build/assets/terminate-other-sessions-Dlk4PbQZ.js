@@ -1,1 +1,0 @@
-import{i as s}from"./auth-form-BWqooN3F.js";import"./notify-B3vYytnj.js";s({formId:"terminate-other-sessions-form",submitBtnId:"submit-terminate-sessions-form",successMessage:"خروج از سایر نشست‌ها با موفقیت انجام شد.",actionDelay:1e3});
