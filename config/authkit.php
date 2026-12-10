@@ -31,7 +31,7 @@ return [
         'web' => [
             'login' => '/dashboard',
             'logout' => '/login',
-            'two_factor_challenge' => '/two-factor/challenge',
+            'two_factor_challenge' => '/2fa/challenge',
             'email_verification' => '/dashboard',
         ],
 

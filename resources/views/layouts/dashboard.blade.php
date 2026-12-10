@@ -13,11 +13,16 @@
     @include('authkit::components.font')
 </head>
 
-<body>
+<body class="bg-light">
 
-    <div class="container-fluid p-0">
-        <div class="authkit-dashboard-layout container w-100 py-5">
-            @yield('content')
+    <div class="container-fluid">
+        <div class="authkit-dashboard-layout container px-1 py-3" style="max-width: 850px">
+            <div class="mt-30 ms-1">
+                @yield('haed')
+            </div>
+            <div class="mt-35">
+                @yield('content')
+            </div>
         </div>
     </div>
 

@@ -14,6 +14,10 @@
     margin: 16px;
 }
 
+.m-18 {
+    margin: 18px;
+}
+
 .m-20 {
     margin: 20px;
 }
@@ -47,6 +51,10 @@
     margin-top: 16px;
 }
 
+.mt-18 {
+    margin-top: 18px;
+}
+
 .mt-20 {
     margin-top: 20px;
 }
@@ -78,6 +86,10 @@
 
 .ms-16 {
     margin-right: 16px;
+}
+
+.ms-18 {
+    margin-right: 18px;
 }
 
 .ms-20 {
@@ -114,6 +126,10 @@
     margin-bottom: 16px;
 }
 
+.mb-18 {
+    margin-bottom: 18px;
+}
+
 .mb-20 {
     margin-bottom: 20px;
 }
@@ -148,6 +164,10 @@
 
 .me-16 {
     margin-left: 16px;
+}
+
+.me-18 {
+    margin-left: 18px;
 }
 
 .me-20 {
@@ -193,6 +213,11 @@
     margin-bottom: 16px;
 }
 
+.my-18 {
+    margin-top: 18px;
+    margin-bottom: 18px;
+}
+
 .my-20 {
     margin-top: 20px;
     margin-bottom: 20px;
@@ -233,6 +258,11 @@
 .mx-16 {
     margin-right: 16px;
     margin-left: 16px;
+}
+
+.mx-18 {
+    margin-right: 18px;
+    margin-left: 18px;
 }
 
 .mx-20 {
@@ -279,6 +309,10 @@
         margin-top: 16px;
     }
 
+    .mt-sm-18 {
+        margin-top: 18px;
+    }
+
     .mt-sm-20 {
         margin-top: 20px;
     }
@@ -310,6 +344,11 @@
 
     .ms-sm-16 {
         margin-right: 16px;
+    }
+
+
+    .ms-sm-18 {
+        margin-right: 18px;
     }
 
     .ms-sm-20 {
@@ -345,6 +384,10 @@
         margin-bottom: 16px;
     }
 
+    .mb-sm-18 {
+        margin-bottom: 18px;
+    }
+
     .mb-sm-20 {
         margin-bottom: 20px;
     }
@@ -376,6 +419,10 @@
 
     .me-sm-16 {
         margin-left: 16px;
+    }
+
+    .me-sm-18 {
+        margin-left: 18px;
     }
 
     .me-sm-20 {
@@ -415,6 +462,11 @@
     .my-sm-16 {
         margin-top: 16px;
         margin-bottom: 16px;
+    }
+
+    .my-sm-18 {
+        margin-top: 18px;
+        margin-bottom: 18px;
     }
 
     .my-sm-20 {
@@ -459,6 +511,11 @@
         margin-left: 16px;
     }
 
+    .mx-sm-18 {
+        margin-right: 18px;
+        margin-left: 18px;
+    }
+
     .mx-sm-20 {
         margin-right: 20px;
         margin-left: 20px;
@@ -498,6 +555,10 @@
         margin-top: 16px;
     }
 
+    .mt-md-18 {
+        margin-top: 18px;
+    }
+
     .mt-md-20 {
         margin-top: 20px;
     }
@@ -530,6 +591,12 @@
     .ms-md-16 {
         margin-right: 16px;
     }
+
+
+    .ms-md-18 {
+        margin-right: 18px;
+    }
+
 
     .ms-md-20 {
         margin-right: 20px;
@@ -565,6 +632,10 @@
         margin-bottom: 16px;
     }
 
+    .mb-md-18 {
+        margin-bottom: 18px;
+    }
+
     .mb-md-20 {
         margin-bottom: 20px;
     }
@@ -596,6 +667,10 @@
 
     .me-md-16 {
         margin-left: 16px;
+    }
+
+    .me-md-18 {
+        margin-left: 18px;
     }
 
     .me-md-20 {
@@ -636,6 +711,12 @@
     .my-md-16 {
         margin-top: 16px;
         margin-bottom: 16px;
+    }
+
+
+    .my-md-18 {
+        margin-top: 18px;
+        margin-bottom: 18px;
     }
 
     .my-md-20 {
@@ -681,6 +762,11 @@
         margin-left: 16px;
     }
 
+    .mx-md-18 {
+        margin-right: 18px;
+        margin-left: 18px;
+    }
+
     .mx-md-20 {
         margin-right: 20px;
         margin-left: 20px;
@@ -719,6 +805,11 @@
         margin-top: 16px;
     }
 
+
+    .mt-lg-18 {
+        margin-top: 18px;
+    }
+
     .mt-lg-20 {
         margin-top: 20px;
     }
@@ -750,6 +841,10 @@
 
     .ms-lg-16 {
         margin-right: 16px;
+    }
+
+    .ms-lg-18 {
+        margin-right: 18px;
     }
 
     .ms-lg-20 {
@@ -786,6 +881,10 @@
         margin-bottom: 16px;
     }
 
+    .mb-lg-18 {
+        margin-bottom: 18px;
+    }
+
     .mb-lg-20 {
         margin-bottom: 20px;
     }
@@ -818,6 +917,10 @@
 
     .me-lg-16 {
         margin-left: 16px;
+    }
+
+    .me-lg-18 {
+        margin-left: 18px;
     }
 
     .me-lg-20 {
@@ -859,6 +962,11 @@
     .my-lg-16 {
         margin-top: 16px;
         margin-bottom: 16px;
+    }
+
+    .my-lg-18 {
+        margin-top: 18px;
+        margin-bottom: 18px;
     }
 
     .my-lg-20 {
@@ -903,6 +1011,11 @@
         margin-left: 16px;
     }
 
+    .mx-lg-18 {
+        margin-right: 18px;
+        margin-left: 18px;
+    }
+
     .mx-lg-20 {
         margin-right: 20px;
         margin-left: 20px;
@@ -925,7 +1038,7 @@
 
 }
 
-@media (min-width:112px) {
+@media (min-width:1120px) {
     .mt-xl-10 {
         margin-top: 10px;
     }
@@ -940,6 +1053,10 @@
 
     .mt-xl-16 {
         margin-top: 16px;
+    }
+
+    .mt-xl-18 {
+        margin-top: 18px;
     }
 
     .mt-xl-20 {
@@ -973,6 +1090,10 @@
 
     .ms-xl-16 {
         margin-right: 16px;
+    }
+
+    .ms-xl-18 {
+        margin-right: 18px;
     }
 
     .ms-xl-20 {
@@ -1009,6 +1130,10 @@
         margin-bottom: 16px;
     }
 
+    .mb-xl-18 {
+        margin-bottom: 18px;
+    }
+
     .mb-xl-20 {
         margin-bottom: 20px;
     }
@@ -1040,6 +1165,10 @@
 
     .me-xl-16 {
         margin-left: 16px;
+    }
+
+    .me-xl-18 {
+        margin-left: 18px;
     }
 
     .me-xl-20 {
@@ -1080,6 +1209,11 @@
     .my-xl-16 {
         margin-top: 16px;
         margin-bottom: 16px;
+    }
+
+    .my-xl-18 {
+        margin-top: 18px;
+        margin-bottom: 18px;
     }
 
     .my-xl-20 {
@@ -1123,6 +1257,12 @@
     .mx-xl-16 {
         margin-right: 16px;
         margin-left: 16px;
+    }
+
+
+    .mx-xl-18 {
+        margin-right: 18px;
+        margin-left: 18px;
     }
 
     .mx-xl-20 {

@@ -1,4 +1,4 @@
-import{a as o,n as i}from"./notify-sVpE1_zo.js";const n=document.getElementById("disable-two-factor-form"),e=document.getElementById("submit-disable-two-factor");if(n&&e){let r="";n.addEventListener("submit",async a=>{a.preventDefault(),e.disabled=!0,r=e.innerHTML,e.innerHTML=`
+import{a as o,n as i}from"./notify-B3vYytnj.js";const n=document.getElementById("disable-two-factor-form"),e=document.getElementById("submit-disable-two-factor");if(n&&e){let r="";n.addEventListener("submit",async a=>{a.preventDefault(),e.disabled=!0,r=e.innerHTML,e.innerHTML=`
             <span class="spinner-border spinner-border-sm"
                 style="height:14px; width:14px; border-width:2px !important;">
             </span>

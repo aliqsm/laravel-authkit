@@ -1,10 +1,10 @@
 {
-  "_notify-sVpE1_zo.js": {
-    "file": "assets/notify-sVpE1_zo.js",
+  "_notify-B3vYytnj.js": {
+    "file": "assets/notify-B3vYytnj.js",
     "name": "notify"
   },
   "resources/css/app.css": {
-    "file": "assets/app-9_tsbCrk.css",
+    "file": "assets/app-BMVDJl92.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -13,7 +13,7 @@
     ]
   },
   "resources/css/custom-class/fs.css": {
-    "file": "assets/fs-ChvhWFi7.css",
+    "file": "assets/fs-BsLfA9jf.css",
     "src": "resources/css/custom-class/fs.css",
     "isEntry": true,
     "name": "fs",
@@ -22,7 +22,7 @@
     ]
   },
   "resources/css/custom-class/margin.css": {
-    "file": "assets/margin-i7XcmJGU.css",
+    "file": "assets/margin-4zUwhf99.css",
     "src": "resources/css/custom-class/margin.css",
     "isEntry": true,
     "name": "margin",
@@ -31,7 +31,7 @@
     ]
   },
   "resources/css/custom-class/padding.css": {
-    "file": "assets/padding-b8gpE5Sx.css",
+    "file": "assets/padding-DBD-vD2y.css",
     "src": "resources/css/custom-class/padding.css",
     "isEntry": true,
     "name": "padding",
@@ -40,7 +40,7 @@
     ]
   },
   "resources/css/layout.css": {
-    "file": "assets/layout-CAzp3wIn.css",
+    "file": "assets/layout-DBf5LoxO.css",
     "src": "resources/css/layout.css",
     "isEntry": true,
     "name": "layout",
@@ -55,150 +55,150 @@
     "isEntry": true
   },
   "resources/js/auth/auth-form.js": {
-    "file": "assets/auth-form-Hzq0v2q3.js",
+    "file": "assets/auth-form-BWqooN3F.js",
     "name": "auth-form",
     "src": "resources/js/auth/auth-form.js",
     "isEntry": true,
     "imports": [
-      "_notify-sVpE1_zo.js"
+      "_notify-B3vYytnj.js"
     ]
   },
   "resources/js/auth/confirm-password.js": {
-    "file": "assets/confirm-password-DFgGOAy7.js",
+    "file": "assets/confirm-password-YTiQw8JW.js",
     "name": "confirm-password",
     "src": "resources/js/auth/confirm-password.js",
     "isEntry": true,
     "imports": [
       "resources/js/auth/auth-form.js",
-      "_notify-sVpE1_zo.js"
+      "_notify-B3vYytnj.js"
     ]
   },
   "resources/js/auth/forgot-password.js": {
-    "file": "assets/forgot-password-Dkfwbi7s.js",
+    "file": "assets/forgot-password-CmNC3ThN.js",
     "name": "forgot-password",
     "src": "resources/js/auth/forgot-password.js",
     "isEntry": true,
     "imports": [
       "resources/js/auth/auth-form.js",
-      "_notify-sVpE1_zo.js"
+      "_notify-B3vYytnj.js"
     ]
   },
   "resources/js/auth/login.js": {
-    "file": "assets/login-0m0Y-TlN.js",
+    "file": "assets/login-DLomDVsS.js",
     "name": "login",
     "src": "resources/js/auth/login.js",
     "isEntry": true,
     "imports": [
       "resources/js/auth/auth-form.js",
-      "_notify-sVpE1_zo.js"
+      "_notify-B3vYytnj.js"
     ]
   },
   "resources/js/auth/logout.js": {
-    "file": "assets/logout-X0jqdGyS.js",
+    "file": "assets/logout-DIY47-kz.js",
     "name": "logout",
     "src": "resources/js/auth/logout.js",
     "isEntry": true,
     "imports": [
       "resources/js/auth/auth-form.js",
-      "_notify-sVpE1_zo.js"
+      "_notify-B3vYytnj.js"
     ]
   },
   "resources/js/auth/register.js": {
-    "file": "assets/register-DR8H5ibD.js",
+    "file": "assets/register-BE3P91ZP.js",
     "name": "register",
     "src": "resources/js/auth/register.js",
     "isEntry": true,
     "imports": [
       "resources/js/auth/auth-form.js",
-      "_notify-sVpE1_zo.js"
+      "_notify-B3vYytnj.js"
     ]
   },
   "resources/js/auth/reset-password.js": {
-    "file": "assets/reset-password-BorPtj00.js",
+    "file": "assets/reset-password-S3JA-k1i.js",
     "name": "reset-password",
     "src": "resources/js/auth/reset-password.js",
     "isEntry": true,
     "imports": [
       "resources/js/auth/auth-form.js",
-      "_notify-sVpE1_zo.js"
+      "_notify-B3vYytnj.js"
     ]
   },
   "resources/js/auth/two-factor-challenge.js": {
-    "file": "assets/two-factor-challenge-IFB40mgA.js",
+    "file": "assets/two-factor-challenge-OvNx8KmO.js",
     "name": "two-factor-challenge",
     "src": "resources/js/auth/two-factor-challenge.js",
     "isEntry": true,
     "imports": [
       "resources/js/auth/auth-form.js",
-      "_notify-sVpE1_zo.js"
+      "_notify-B3vYytnj.js"
     ]
   },
   "resources/js/auth/two-factor-setup.js": {
-    "file": "assets/two-factor-setup-hApCSZqp.js",
+    "file": "assets/two-factor-setup-B1VDs7k4.js",
     "name": "two-factor-setup",
     "src": "resources/js/auth/two-factor-setup.js",
     "isEntry": true,
     "imports": [
       "resources/js/auth/auth-form.js",
-      "_notify-sVpE1_zo.js"
+      "_notify-B3vYytnj.js"
     ]
   },
   "resources/js/auth/verification-email.js": {
-    "file": "assets/verification-email-5VUxsgeS.js",
+    "file": "assets/verification-email-BzLZMnPP.js",
     "name": "verification-email",
     "src": "resources/js/auth/verification-email.js",
     "isEntry": true,
     "imports": [
       "resources/js/auth/auth-form.js",
-      "_notify-sVpE1_zo.js"
+      "_notify-B3vYytnj.js"
     ]
   },
   "resources/js/dashboard/change-password.js": {
-    "file": "assets/change-password-pPpKk3up.js",
+    "file": "assets/change-password-Dso5JtM7.js",
     "name": "change-password",
     "src": "resources/js/dashboard/change-password.js",
     "isEntry": true,
     "imports": [
       "resources/js/auth/auth-form.js",
-      "_notify-sVpE1_zo.js"
+      "_notify-B3vYytnj.js"
     ]
   },
   "resources/js/dashboard/disable-two-factor.js": {
-    "file": "assets/disable-two-factor-Dw5R_-Hr.js",
+    "file": "assets/disable-two-factor-BD7Ehyu7.js",
     "name": "disable-two-factor",
     "src": "resources/js/dashboard/disable-two-factor.js",
     "isEntry": true,
     "imports": [
-      "_notify-sVpE1_zo.js"
+      "_notify-B3vYytnj.js"
     ]
   },
   "resources/js/dashboard/regenerate-recovery-codes.js": {
-    "file": "assets/regenerate-recovery-codes-DgWQFMmn.js",
+    "file": "assets/regenerate-recovery-codes-C5E3cIrV.js",
     "name": "regenerate-recovery-codes",
     "src": "resources/js/dashboard/regenerate-recovery-codes.js",
     "isEntry": true,
     "imports": [
-      "_notify-sVpE1_zo.js"
+      "_notify-B3vYytnj.js"
     ]
   },
   "resources/js/dashboard/terminate-other-sessions.js": {
-    "file": "assets/terminate-other-sessions-CZu4wpLF.js",
+    "file": "assets/terminate-other-sessions-Dlk4PbQZ.js",
     "name": "terminate-other-sessions",
     "src": "resources/js/dashboard/terminate-other-sessions.js",
     "isEntry": true,
     "imports": [
       "resources/js/auth/auth-form.js",
-      "_notify-sVpE1_zo.js"
+      "_notify-B3vYytnj.js"
     ]
   },
   "resources/js/dashboard/update-profile.js": {
-    "file": "assets/update-profile-CWbQSvZj.js",
+    "file": "assets/update-profile-DUHl4qZI.js",
     "name": "update-profile",
     "src": "resources/js/dashboard/update-profile.js",
     "isEntry": true,
     "imports": [
       "resources/js/auth/auth-form.js",
-      "_notify-sVpE1_zo.js"
+      "_notify-B3vYytnj.js"
     ]
   }
 }

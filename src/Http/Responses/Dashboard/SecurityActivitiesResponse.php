@@ -23,7 +23,7 @@ class SecurityActivitiesResponse
         // -------------------------------------
         // Web Response
         // -------------------------------------
-        return view('authkit::security-activities.index', [
+        return view('authkit::dashboard.security-activities.index', [
             'activities' => $activities,
         ]);
     }

@@ -1,3 +1,7 @@
+.fs-10 {
+    font-size: 10px !important;
+}
+
 .fs-11 {
     font-size: 11px !important;
 }
@@ -23,7 +27,7 @@
 }
 
 .fs-18 {
-    font-size: 18px!important;
+    font-size: 18px !important;
 }
 
 .fs-20 {
@@ -37,6 +41,10 @@
 /* Responsive */
 /* ------------------------------------ */
 @media (min-width:576px) {
+    .fs-sm-10 {
+        font-size: 10px !important;
+    }
+
     .fs-sm-11 {
         font-size: 11px !important;
     }
@@ -63,7 +71,7 @@
 
 
     .fs-sm-18 {
-        font-size: 18px!important;
+        font-size: 18px !important;
     }
 
     .fs-sm-20 {
@@ -72,6 +80,10 @@
 }
 
 @media (min-width:768px) {
+    .fs-md-10 {
+        font-size: 10px !important;
+    }
+
     .fs-md-11 {
         font-size: 11px !important;
     }
@@ -97,7 +109,7 @@
     }
 
     .fs-md-18 {
-        font-size: 18px!important;
+        font-size: 18px !important;
     }
 
     .fs-md-20 {
@@ -106,6 +118,10 @@
 }
 
 @media (min-width:992px) {
+    .fs-lg-10 {
+        font-size: 10px !important;
+    }
+
     .fs-lg-11 {
         font-size: 11px !important;
     }
@@ -131,7 +147,7 @@
     }
 
     .fs-lg-18 {
-        font-size: 18px!important;
+        font-size: 18px !important;
     }
 
     .fs-lg-20 {
@@ -140,10 +156,15 @@
 }
 
 
-@media (min-width:112px) {
+@media (min-width:1120px) {
+    .fs-xl-10 {
+        font-size: 10px !important;
+    }
+
     .fs-xl-11 {
         font-size: 11px !important;
     }
+
 
     .fs-xl-12 {
         font-size: 12px !important;
@@ -166,7 +187,7 @@
     }
 
     .fs-xl-18 {
-        font-size: 18px!important;
+        font-size: 18px !important;
     }
 
     .fs-xl-20 {

@@ -1,40 +1,103 @@
 @extends('authkit::layouts.dashboard')
-
 @section('page_title', 'کدهای بازیابی تأیید دو مرحله‌ای')
 
 @authkitVite(['resources/js/dashboard/regenerate-recovery-codes.js', 'resources/js/dashboard/disable-two-factor.js'])
 
+
+
+@section('haed')
+    <a href="{{ route('dashboard') }}" class="fw-medium fs-13 text-body text-decoration-none">
+        <x-authkit::icons.arrow-right-icon :width="21" :height="21" color="var(--secondary)" />
+        بازگشت
+    </a>
+    <h1 class="fs-4 fw-bold mt-4">امنیت و تأیید دو مرحله‌ای</h1>
+    <p class="fs-13 text-secondary mb-0 lh-lg">وضعیت تأیید دو مرحله‌ای و کدهای بازیابی حساب کاربری خود را مدیریت کنید.</p>
+@endsection
+
+
+
+
 @section('content')
+
+    <!-- --------------------------------------- -->
+    <!-- Two-Factor Authentication Status -->
+    <!-- --------------------------------------- -->
+    <div class="card rounded-4 mb-35">
+     
+        <!-- --------------------------------------- -->
+        <!-- Card Header -->
+        <!-- --------------------------------------- -->
+        <div class="card-header py-20 bg-transparent">
+            <h6 class="fs-14 fs-md-16 mb-0 fw-medium">وضعیت تأیید دو مرحله‌ای</h6>
+        </div>
+
+        
+        <!-- --------------------------------------- -->
+        <!-- Card Body -->
+        <!-- --------------------------------------- -->
+        <div class="card-body">
+            <div class="d-flex align-items-center gap-3">
+                <!-- Icon -->
+                <div class="d-flex align-items-center justify-content-center flex-shrink-0 rounded-3 bg-light" style="width: 45px; height: 45px;">
+                    <x-authkit::icons.security-icon color="var(--secondary)" />
+                </div>
+
+                <div>
+                    <h6 class="fs-14 fw-medium mb-1">تأیید دو مرحله‌ای</h6>
+                    <span class="badge text-bg-success fw-medium">فعال</span>
+                </div>
+            </div>
+
+            <p class="fs-13 text-secondary lh-lg mt-3 mb-0">
+                با غیرفعال‌سازی این قابلیت، تأیید کد امنیتی هنگام ورود به حساب حذف می‌شود و امنیت حساب شما کاهش می‌یابد.
+            </p>
+        </div>
+        
+
+        <!-- --------------------------------------- -->
+        <!-- Card Footer -->
+        <!-- --------------------------------------- -->
+        <div class="card-footer text-end">
+            <form id="disable-two-factor-form" action="{{ route('two-factor.disable') }}" method="POST">
+                @csrf
+                <button id="submit-disable-two-factor" type="submit" class="btn btn-outline-danger px-4 py-12 rounded-3 fw-medium fs-13">
+                    غیرفعال‌سازی تأیید دو مرحله‌ای
+                </button>
+            </form>
+        </div>
+    </div>
+
+
+
 
     <!-- ----------------------------------- -->
     <!-- Two-Factor Recovery Codes -->
     <!-- ----------------------------------- -->
-    <div class="card">
-
-        <div class="card-header py-3 d-flex align-items-center justify-content-between">
-            <h3 class="m-0 fw-bold fs-18">کدهای بازیابی تأیید دو مرحله‌ای</h3>
-            <a href="{{ route('dashboard') }}" class="p-1">
-                <x-authkit::icons.arrow-left-icon color="var(--secondary)" />
-            </a>
+    <div class="card rounded-4">
+        <!-- --------------------------------------- -->
+        <!-- Card Header -->
+        <!-- --------------------------------------- -->
+        <div class="card-header py-20 bg-transparent">
+            <h6 class="fs-14 fs-md-16 mb-0 fw-medium">مدیریت کدهای بازیابی</h6>
         </div>
 
-        <div class="card-body p-4">
 
-            <!-- ----------------------------------- -->
-            <!-- Important Notice -->
-            <!-- ----------------------------------- -->
-            <h6 class="fs-14 fw-bold text-dark mb-2">تذکر مهم</h6>
+        <!-- --------------------------------------- -->
+        <!-- Card Body -->
+        <!-- --------------------------------------- -->
+        <div class="card-body">
+            <div class="mb-4">
+                <h6 class="fs-14 fw-medium mb-3">نکات مهم</h6>
 
-            <ul class="text-secondary fw-light fs-14 mb-0 ps-4">
-                <li>کدهای بازیابی را در مکانی امن نگهداری کنید و در اختیار دیگران قرار ندهید.</li>
-                <li>در صورت عدم دسترسی به اپلیکیشن احراز هویت، از یکی از این کدها برای ورود استفاده کنید.</li>
-                <li>هر کد فقط یک‌بار قابل استفاده است؛ در صورت گم‌کردن کدها و ازدست‌دادن دسترسی به اپلیکیشن، امکان بازیابی حساب وجود ندارد.</li>
-            </ul>
+                <ul class="text-secondary fw-light fs-13 mb-0 ps-4 lh-lg">
+                    <li class="mb-0 mb-md-1">کدهای بازیابی را در مکانی امن نگهداری کنید.</li>
+                    <li class="mb-0 mb-md-1">در صورت عدم دسترسی به اپلیکیشن احراز هویت، از یکی از این کدها برای ورود استفاده کنید.</li>
+                    <li class="mb-1">هر کد فقط یک‌بار قابل استفاده است. با تولید کدهای جدید، تمام کدهای قبلی باطل می‌شوند.</li>
+                </ul>
+            </div>
 
-            <!-- ----------------------------------- -->
             <!-- Recovery Codes -->
-            <!-- ----------------------------------- -->
-            <div id="recovery-codes" class="mt-3 bg-light p-16 rounded-3 border border-light position-relative">
+            <div id="recovery-codes" class="bg-light p-3 p-md-4 rounded-3 border position-relative">
 
                 @forelse (session('recovery_codes', []) as $recovery_code)
                     <div class="d-flex align-items-center justify-content-center py-1">
@@ -43,17 +106,13 @@
                         </span>
                     </div>
                 @empty
-                    <p class="text-secondary fw-light fs-14 mb-0">
-                        کد بازیابی جدیدی برای نمایش وجود ندارد.<br>
-                        برای دریافت کدهای جدید، روی «تولید کدهای جدید» کلیک کنید.
-                        کدهای قبلی با تولید مجموعه جدید باطل می‌شوند.
+                    <p class="text-secondary fw-light fs-13 mb-0 lh-lg">
+                        کد بازیابی جدیدی برای نمایش وجود ندارد.
+                        برای دریافت کدهای جدید، روی دکمه «تولید کد جدید» کلیک کنید.
                     </p>
                 @endforelse
 
-                <!-- ----------------------------------- -->
-                <!-- Copy Recovery Codes Button -->
-                <!-- ----------------------------------- -->
-                     <button type="button" id="copy-recovery-codes" class="btn p-1 border-0 mt-2 me-2 position-absolute top-0 end-0 {{ session('recovery_codes', []) ? '' : 'd-none' }}" style="outline:none !important">
+                <button type="button" id="copy-recovery-codes" class="btn p-1 border-0 position-absolute top-0 end-0 {{ session('recovery_codes', []) ? '' : 'd-none' }}" style="outline: none !important">
                     <span class="copy-icon">
                         <x-authkit::icons.copy-icon2 color="var(--secondary)" width="22" height="22" />
                     </span>
@@ -65,27 +124,16 @@
         </div>
 
 
-
-        <!-- ----------------------------------- -->
-        <!-- Actions -->
-        <!-- ----------------------------------- -->
-        <div class="card-footer py-3 bg-transparent border-0 d-flex justify-content-end flex-wrap gap-2">
-
+        <!-- --------------------------------------- -->
+        <!-- Card Footer -->
+        <!-- --------------------------------------- -->
+        <div class="card-footer text-end">
             <form id="regenerate-recovery-codes-form" action="{{ route('two-factor.recovery-code.regenerate') }}" method="POST">
                 @csrf
-                <button id="submit-regenerate-recovery-codes" type="submit" class="btn btn-outline-dark px-30 py-12 rounded-3 fw-medium fs-13">
-                    تولید کد جدید
+                <button id="submit-regenerate-recovery-codes" type="submit" class="btn btn-outline-dark px-4 py-12 rounded-3 fw-medium fs-13">
+                    تولید مجدد کدهای بازیابی
                 </button>
             </form>
-
-            <form id="disable-two-factor-form" action="{{ route('two-factor.disable') }}" method="POST">
-                @csrf
-                <button id="submit-disable-two-factor" type="submit" class="btn btn-outline-danger px-30 py-12 rounded-3 fw-medium fs-13">
-                    غیرفعال‌سازی
-                </button>
-            </form>
-
         </div>
-
     </div>
 @endsection

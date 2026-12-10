@@ -15,6 +15,7 @@ class ConfirmPasswordController extends Controller
     {
         return view('authkit::auth.confirm-password');
     }
+    
 
     // ------------------------------------
     // Confirm Password

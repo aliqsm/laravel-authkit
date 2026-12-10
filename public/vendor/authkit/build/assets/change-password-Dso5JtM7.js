@@ -1,0 +1,1 @@
+import{i as s}from"./auth-form-BWqooN3F.js";import"./notify-B3vYytnj.js";s({formId:"change-password-form",submitBtnId:"submit-change-password-form",successMessage:"گذرواژه حساب شما با موفقیت تغییر یافت."});
