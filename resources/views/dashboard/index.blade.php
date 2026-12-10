@@ -28,16 +28,6 @@
                 </a>
             @endif
 
-            <!-- Admin Dashboard -->
-            @if (auth()->user()->isAdmin())
-                <a href="{{ route('dashboard.index') }}" class="list-group-item list-group-item-action border-0 border-top d-flex align-items-center justify-content-between ps-16 pe-12 py-16 text-decoration-none">
-                    <div class="d-flex align-items-center gap-3">
-                        <x-authkit::icons.diagram-icon color="var(--secondary)" />
-                        <h3 class="fw-medium mb-0 fs-14 text-body">پنل مدیریت</h3>
-                    </div>
-                    <x-authkit::icons.arrow-left-icon3 :width="22" :height="22" color="var(--secondary)" />
-                </a>
-            @endif
         </div>
     </section>
 
