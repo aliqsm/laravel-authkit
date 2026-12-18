@@ -35,7 +35,7 @@ export default defineConfig({
                 'resources/vendor/authkit/js/dashboard/disable-two-factor.js',
                 'resources/vendor/authkit/js/dashboard/terminate-other-sessions.js',
             ],
-            buildDirectory: 'vendor/authkit/build',
+            buildDirectory: 'vendor/authkit/build',  // =>  را در این مسیر قرار بده Build خروجی
             hotFile: 'storage/authkit-vite.hot',
         }),
     ],

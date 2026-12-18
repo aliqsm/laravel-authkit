@@ -17,53 +17,11 @@
 
 @section('content')
 
-    <!-- --------------------------------------- -->
-    <!-- Two-Factor Authentication Status -->
-    <!-- --------------------------------------- -->
-    <div class="card bg-body-secondary rounded-4 mb-35">
-
-        <!-- --------------------------------------- -->
-        <!-- Card Header -->
-        <!-- --------------------------------------- -->
-        <div class="card-header py-20 bg-transparent">
-            <h6 class="fs-14 fs-md-16 mb-0 fw-medium">وضعیت تأیید دو مرحله‌ای</h6>
-        </div>
-
-
-        <!-- --------------------------------------- -->
-        <!-- Card Body -->
-        <!-- --------------------------------------- -->
-        <div class="card-body d-flex align-items-start gap-3">
-            <!-- Icon -->
-            <div class="d-flex align-items-center justify-content-center flex-shrink-0 rounded-3 bg-body-tertiary" style="width: 45px; height: 45px;">
-                <x-authkit::icons.shield-tick-icon color="var(--bs-success)" />
-            </div>
-            <div>
-                <h6 class="fs-14 fw-medium mb-1">تأیید دو مرحله‌ای <span class="text-success fw-medium">فعال</span> است</h6>
-                <p class="fs-13 text-body-secondary lh-lg mb-0">با فعال بودن تأیید دو مرحله‌ای، علاوه بر گذرواژه، برای ورود به حساب خود به کد امنیتی نیاز دارید؛ این قابلیت امنیت حساب شما را افزایش می‌دهد.</p>
-            </div>
-        </div>
-
-
-        <!-- --------------------------------------- -->
-        <!-- Card Footer -->
-        <!-- --------------------------------------- -->
-        <div class="card-footer bg-transparent text-end">
-            <form id="disable-two-factor-form" action="{{ route('two-factor.disable') }}" method="POST">
-                @csrf
-                <button id="submit-disable-two-factor" type="submit" class="submit-btn rounded-3 fw-medium fs-13">غیرفعال‌سازی تأیید دو مرحله‌ای</button>
-            </form>
-        </div>
-    </div>
-
-
-
-
     <!-- ----------------------------------- -->
     <!-- Two-Factor Recovery Codes -->
     <!-- ----------------------------------- -->
     <div class="card bg-body-secondary rounded-4">
-     
+
         <!-- --------------------------------------- -->
         <!-- Card Header -->
         <!-- --------------------------------------- -->
@@ -124,4 +82,47 @@
             </form>
         </div>
     </div>
+
+
+
+
+    <!-- --------------------------------------- -->
+    <!-- Two-Factor Authentication Status -->
+    <!-- --------------------------------------- -->
+    <div class="card bg-body-secondary rounded-4 mb-35">
+
+        <!-- --------------------------------------- -->
+        <!-- Card Header -->
+        <!-- --------------------------------------- -->
+        <div class="card-header py-20 bg-transparent">
+            <h6 class="fs-14 fs-md-16 mb-0 fw-medium">وضعیت تأیید دو مرحله‌ای</h6>
+        </div>
+
+
+        <!-- --------------------------------------- -->
+        <!-- Card Body -->
+        <!-- --------------------------------------- -->
+        <div class="card-body d-flex align-items-start gap-3">
+            <!-- Icon -->
+            <div class="d-flex align-items-center justify-content-center flex-shrink-0 rounded-3 bg-body-tertiary" style="width: 45px; height: 45px;">
+                <x-authkit::icons.shield-tick-icon color="var(--bs-success)" />
+            </div>
+            <div>
+                <h6 class="fs-14 fw-medium mb-1">تأیید دو مرحله‌ای <span class="text-success fw-medium">فعال</span> است</h6>
+                <p class="fs-13 text-body-secondary lh-lg mb-0">با فعال بودن تأیید دو مرحله‌ای، علاوه بر گذرواژه، برای ورود به حساب خود به کد امنیتی نیاز دارید؛ این قابلیت امنیت حساب شما را افزایش می‌دهد.</p>
+            </div>
+        </div>
+
+
+        <!-- --------------------------------------- -->
+        <!-- Card Footer -->
+        <!-- --------------------------------------- -->
+        <div class="card-footer bg-transparent text-end">
+            <form id="disable-two-factor-form" action="{{ route('two-factor.disable') }}" method="POST">
+                @csrf
+                <button id="submit-disable-two-factor" type="submit" class="submit-btn rounded-3 fw-medium fs-13">غیرفعال‌سازی تأیید دو مرحله‌ای</button>
+            </form>
+        </div>
+    </div>
+
 @endsection

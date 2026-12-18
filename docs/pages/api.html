@@ -22,13 +22,13 @@
         <p class="text-secondary lh-lg">
             ابتدا در فایل <code>config/authkit.php</code> مقدار <code>app_mode</code> را روی <code>api</code> قرار دهید:
         </p>
-        <pre class="bg-dark text-light rounded-3 p-3"><code>'app_mode' => 'api',</code></pre>
+        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>'app_mode' => 'api',</code></pre>
 
         <h6 class="fw-bold mb-3" style="margin-top: 50px;">۲. فعال‌سازی Stateful API</h6>
         <p class="text-secondary lh-lg">
             در فایل <code>bootstrap/app.php</code>، متد <code>statefulApi()</code> را به تنظیمات Middleware اضافه کنید:
         </p>
-        <pre class="bg-dark text-light rounded-3 p-3"><code>->withMiddleware(function (Middleware $middleware): void {
+        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>->withMiddleware(function (Middleware $middleware): void {
     $middleware->statefulApi();
 })</code></pre>
         <p class="text-secondary lh-lg">
@@ -40,7 +40,7 @@
         <p class="text-secondary lh-lg">
             در فایل <code>.env</code> مقادیر زیر را متناسب با دامنه‌های پروژه تنظیم کنید:
         </p>
-        <pre class="bg-dark text-light rounded-3 p-3"><code>SESSION_DRIVER=database
+        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>SESSION_DRIVER=database
 SESSION_DOMAIN=.example.com
 SESSION_SECURE_COOKIE=true
 SESSION_SAME_SITE=lax
@@ -64,12 +64,12 @@ SANCTUM_STATEFUL_DOMAINS=app.example.com</code></pre>
         <p class="text-secondary lh-lg">
             ابتدا بررسی کنید فایل <code>config/cors.php</code> در پروژه وجود داشته باشد. اگر این فایل وجود ندارد، می‌توانید تنظیمات پیش‌فرض CORS لاراول را منتشر کنید:
         </p>
-        <pre class="bg-dark text-light rounded-3 p-3"><code>php artisan config:publish cors</code></pre>
+        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>php artisan config:publish cors</code></pre>
 
         <p class="text-secondary lh-lg">
             سپس در فایل <code>config/cors.php</code>، دامنه Frontend را در فهرست Originهای مجاز قرار دهید و ارسال Credentialها را فعال کنید:
         </p>
-        <pre class="bg-dark text-light rounded-3 p-3"><code>'supports_credentials' => true,
+        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>'supports_credentials' => true,
 
 'allowed_origins' => [
     'https://app.example.com',
@@ -84,19 +84,19 @@ SANCTUM_STATEFUL_DOMAINS=app.example.com</code></pre>
         <p class="text-secondary lh-lg">
             برای ارسال خودکار Cookieهای <code>Session</code> و <code>CSRF</code> و مدیریت هدر مربوط به آن، تنظیمات Axios را به شکل زیر انجام دهید:
         </p>
-        <pre class="bg-dark text-light rounded-3 p-3"><code>axios.defaults.baseURL = 'https://api.example.com';
+        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>axios.defaults.baseURL = 'https://api.example.com';
 axios.defaults.withCredentials = true;
 axios.defaults.withXSRFToken = true;</code></pre>
 
         <p class="text-secondary lh-lg">
             پیش از ارسال درخواست‌های تغییردهنده وضعیت، مانند ورود و ثبت‌نام، ابتدا Cookie مربوط به <code>CSRF</code> را از لاراول دریافت کنید:
         </p>
-        <pre class="bg-dark text-light rounded-3 p-3"><code>await axios.get('/sanctum/csrf-cookie');</code></pre>
+        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>await axios.get('/sanctum/csrf-cookie');</code></pre>
 
         <p class="text-secondary lh-lg">
             پس از دریافت Cookie مربوط به CSRF، می‌توانید درخواست ورود را ارسال کنید:
         </p>
-        <pre class="bg-dark text-light rounded-3 p-3"><code>await axios.post('/api/login', {
+        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>await axios.post('/api/login', {
     email: 'user@example.com',
     password: 'password',
 });</code></pre>
@@ -258,7 +258,7 @@ axios.defaults.withXSRFToken = true;</code></pre>
 
         <h6 class="fw-bold mt-4 mb-3">مثال</h6>
 
-        <pre class="bg-dark text-light rounded-3 p-3"><code>{
+        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
     "email": "user@example.com",
     "password": "Password123",
     "remember": true
@@ -266,7 +266,7 @@ axios.defaults.withXSRFToken = true;</code></pre>
 
         <h6 class="fw-bold mt-4 mb-3">پاسخ موفق (ورود عادی)</h6>
 
-        <pre class="bg-dark text-light rounded-3 p-3"><code>{
+        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
     "message": "درحال ورود...",
     "data": {
         "next_step": "dashboard"
@@ -275,7 +275,7 @@ axios.defaults.withXSRFToken = true;</code></pre>
 
         <h6 class="fw-bold mt-4 mb-3">پاسخ موفق (در صورت نیاز به تأیید دومرحله‌ای)</h6>
 
-        <pre class="bg-dark text-light rounded-3 p-3"><code>{
+        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
     "message": "درحال ورود...",
     "data": {
         "next_step": "two-factor-challenge-form"
@@ -377,7 +377,7 @@ axios.defaults.withXSRFToken = true;</code></pre>
 
         <h6 class="fw-bold mt-4 mb-3">مثال</h6>
 
-        <pre class="bg-dark text-light rounded-3 p-3"><code>{
+        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
     "name": "Ali",
     "email": "user@example.com",
     "password": "Password123!",
@@ -386,7 +386,7 @@ axios.defaults.withXSRFToken = true;</code></pre>
 
         <h6 class="fw-bold mt-4 mb-3">پاسخ موفق</h6>
 
-        <pre class="bg-dark text-light rounded-3 p-3"><code>{
+        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
     "message": "حساب کاربری شما با موفقیت ایجاد شد",
     "data": {
         "next_step": "email_verification"
@@ -517,7 +517,7 @@ axios.defaults.withXSRFToken = true;</code></pre>
 
         <h6 class="fw-bold mt-4 mb-3">پاسخ موفق</h6>
 
-        <pre class="bg-dark text-light rounded-3 p-3"><code>{
+        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
     "message": "خروج از حساب موفقیت‌آمیز بود.",
     "data": {
         "redirect": null
@@ -597,13 +597,13 @@ axios.defaults.withXSRFToken = true;</code></pre>
 
         <h6 class="fw-bold mt-4 mb-3">مثال</h6>
 
-        <pre class="bg-dark text-light rounded-3 p-3"><code>{
+        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
     "email": "user@example.com"
 }</code></pre>
 
         <h6 class="fw-bold mt-4 mb-3">پاسخ موفق</h6>
 
-        <pre class="bg-dark text-light rounded-3 p-3"><code>{
+        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
     "message": "اگر حسابی با این ایمیل وجود داشته باشد، لینک بازیابی ارسال خواهد شد."
 }</code></pre>
 
@@ -699,7 +699,7 @@ axios.defaults.withXSRFToken = true;</code></pre>
 
         <h6 class="fw-bold mt-4 mb-3">مثال</h6>
 
-        <pre class="bg-dark text-light rounded-3 p-3"><code>{
+        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
     "email": "user@example.com",
     "token": "reset-token",
     "password": "NewPassword123",
@@ -708,7 +708,7 @@ axios.defaults.withXSRFToken = true;</code></pre>
 
         <h6 class="fw-bold mt-4 mb-3">پاسخ موفق</h6>
 
-        <pre class="bg-dark text-light rounded-3 p-3"><code>{
+        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
     "message": "گذرواژه شما با موفقیت تغییر کرد.",
     "data": {
         "password_reset": true
@@ -782,11 +782,11 @@ axios.defaults.withXSRFToken = true;</code></pre>
 
         <h6 class="fw-bold mt-4 mb-3">مثال</h6>
 
-        <pre class="bg-dark text-light rounded-3 p-3"><code>POST /api/password/send-reset-link</code></pre>
+        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>POST /api/password/send-reset-link</code></pre>
 
         <h6 class="fw-bold mt-4 mb-3">پاسخ موفق</h6>
 
-        <pre class="bg-dark text-light rounded-3 p-3"><code>{
+        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
     "message": "اگر حسابی با این ایمیل وجود داشته باشد، لینک بازیابی ارسال خواهد شد."
 }</code></pre>
 
@@ -864,13 +864,13 @@ axios.defaults.withXSRFToken = true;</code></pre>
 
         <h6 class="fw-bold mt-4 mb-3">مثال</h6>
 
-        <pre class="bg-dark text-light rounded-3 p-3"><code>{
+        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
     "password": "CurrentPassword123"
 }</code></pre>
 
         <h6 class="fw-bold mt-4 mb-3">پاسخ موفق</h6>
 
-        <pre class="bg-dark text-light rounded-3 p-3"><code>{
+        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
     "message": "تأیید هویت با موفقیت انجام شد.",
     "data": {
         "password_confirmed": true
@@ -935,13 +935,13 @@ axios.defaults.withXSRFToken = true;</code></pre>
 
         <h6 class="fw-bold mt-4 mb-3">مثال</h6>
 
-        <pre class="bg-dark text-light rounded-3 p-3"><code>GET /api/email/verify</code></pre>
+        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>GET /api/email/verify</code></pre>
 
         <h6 class="fw-bold mt-4 mb-3">پاسخ موفق</h6>
 
         <p class="text-secondary">در صورت تأیید بودن ایمیل:</p>
 
-        <pre class="bg-dark text-light rounded-3 p-3"><code>{
+        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
     "message": "ایمیل حساب شما قبلاً تأیید شده است.",
     "data": {
         "email_verified": true
@@ -950,7 +950,7 @@ axios.defaults.withXSRFToken = true;</code></pre>
 
         <p class="text-secondary">در صورت تأیید نبودن ایمیل:</p>
 
-        <pre class="bg-dark text-light rounded-3 p-3"><code>{
+        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
     "message": "ایمیل حساب شما هنوز تأیید نشده است.",
     "data": {
         "email_verified": false
@@ -993,11 +993,11 @@ axios.defaults.withXSRFToken = true;</code></pre>
 
         <h6 class="fw-bold mt-4 mb-3">مثال</h6>
 
-        <pre class="bg-dark text-light rounded-3 p-3"><code>POST /api/email/verification-notification</code></pre>
+        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>POST /api/email/verification-notification</code></pre>
 
         <h6 class="fw-bold mt-4 mb-3">پاسخ موفق</h6>
 
-        <pre class="bg-dark text-light rounded-3 p-3"><code>{
+        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
     "message": "اگر حساب شما هنوز تأیید نشده باشد، لینک تأیید ارسال می‌شود."
 }</code></pre>
 
@@ -1063,7 +1063,7 @@ axios.defaults.withXSRFToken = true;</code></pre>
 
         <h6 class="fw-bold mt-4 mb-3">مثال</h6>
 
-        <pre class="bg-dark text-light rounded-3 p-3"><code>GET /api/email/verify/1/{hash}?expires={timestamp}&amp;signature={signature}</code></pre>
+        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>GET /api/email/verify/1/{hash}?expires={timestamp}&amp;signature={signature}</code></pre>
 
         <h6 class="fw-bold mt-4 mb-3">رفتار پس از تأیید</h6>
 
@@ -1095,7 +1095,7 @@ axios.defaults.withXSRFToken = true;</code></pre>
             برای مثال، در صورت تأیید موفق، آدرس مقصد به شکل زیر خواهد بود:
         </p>
 
-        <pre class="bg-dark text-light rounded-3 p-3"><code>https://app.example.com/email/verification?status=success</code></pre>
+        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>https://app.example.com/email/verification?status=success</code></pre>
 
         <p class="text-secondary lh-lg">
             در صورت استفاده از لینک نامعتبر، منقضی‌شده یا متعلق به کاربر دیگر، درخواست توسط اعتبارسنجی لاراول رد می‌شود.
@@ -1152,7 +1152,7 @@ axios.defaults.withXSRFToken = true;</code></pre>
         این Endpoint وضعیت درخواست تأیید دومرحله‌ای را در Session بررسی می‌کند. در صورت معتبر بودن درخواست، پاسخ زیر برگردانده می‌شود:
     </p>
 
-    <pre class="bg-dark text-light rounded-3 p-3"><code>{
+    <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
     "message": "درخواست تأیید دومرحله‌ای معتبر است.",
     "data": {
         "two_factor_challenge": true
@@ -1163,7 +1163,7 @@ axios.defaults.withXSRFToken = true;</code></pre>
         در صورت پایان مهلت Challenge، اطلاعات مربوط به آن از Session حذف شده و پاسخ با وضعیت <code>401</code> برگردانده می‌شود.
     </p>
 
-    <pre class="bg-dark text-light rounded-3 p-3"><code>{
+    <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
     "message": "مهلت تأیید دومرحله‌ای به پایان رسیده است. لطفاً دوباره وارد حساب خود شوید."
 }</code></pre>
 
@@ -1213,13 +1213,13 @@ axios.defaults.withXSRFToken = true;</code></pre>
 
     <p class="text-secondary">مثال درخواست:</p>
 
-    <pre class="bg-dark text-light rounded-3 p-3"><code>{
+    <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
     "code": "123456"
 }</code></pre>
 
     <p class="text-secondary">پاسخ موفق:</p>
 
-    <pre class="bg-dark text-light rounded-3 p-3"><code>{
+    <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
     "message": "ورود دومرحله‌ای با موفقیت انجام شد.",
     "data": {
         "authenticated": true
@@ -1290,7 +1290,7 @@ axios.defaults.withXSRFToken = true;</code></pre>
 
     <p class="text-secondary">نمونه پاسخ در صورت غیرفعال بودن:</p>
 
-    <pre class="bg-dark text-light rounded-3 p-3"><code>{
+    <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
     "message": "اطلاعات راه‌اندازی تأیید دومرحله‌ای دریافت شد.",
     "data": {
         "enabled": false,
@@ -1301,7 +1301,7 @@ axios.defaults.withXSRFToken = true;</code></pre>
 
     <p class="text-secondary">نمونه پاسخ در صورت فعال بودن:</p>
 
-    <pre class="bg-dark text-light rounded-3 p-3"><code>{
+    <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
     "message": "تأیید هویت دومرحله‌ای فعال است.",
     "data": {
         "enabled": true
@@ -1375,13 +1375,13 @@ axios.defaults.withXSRFToken = true;</code></pre>
 
     <p class="text-secondary">مثال درخواست:</p>
 
-    <pre class="bg-dark text-light rounded-3 p-3"><code>{
+    <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
     "code": "123456"
 }</code></pre>
 
     <p class="text-secondary">پاسخ موفق:</p>
 
-    <pre class="bg-dark text-light rounded-3 p-3"><code>{
+    <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
     "message": "تأیید هویت دومرحله‌ای با موفقیت فعال شد.",
     "data": {
         "enabled": true,
@@ -1448,7 +1448,7 @@ axios.defaults.withXSRFToken = true;</code></pre>
 
     <p class="text-secondary">پاسخ موفق:</p>
 
-    <pre class="bg-dark text-light rounded-3 p-3"><code>{
+    <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
     "message": "تأیید هویت دومرحله‌ای با موفقیت غیرفعال شد.",
     "data": {
         "enabled": false
@@ -1499,7 +1499,7 @@ axios.defaults.withXSRFToken = true;</code></pre>
 
     <p class="text-secondary">پاسخ موفق:</p>
 
-    <pre class="bg-dark text-light rounded-3 p-3"><code>{
+    <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
     "message": "کدهای بازیابی با موفقیت تولید شدند.",
     "data": {
         "recovery_codes": [
@@ -1599,7 +1599,7 @@ axios.defaults.withXSRFToken = true;</code></pre>
 
         <p class="fw-bold mb-2">مثال پاسخ:</p>
 
-        <pre class="bg-dark text-light rounded-3 p-3"><code>{
+        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
     "data": {
         "user": {
             "id": 1,
@@ -1657,13 +1657,13 @@ axios.defaults.withXSRFToken = true;</code></pre>
 
         <p class="fw-bold mb-2">مثال درخواست:</p>
 
-        <pre class="bg-dark text-light rounded-3 p-3"><code>{
+        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
     "name": "Ali Ahmadi"
 }</code></pre>
 
         <p class="fw-bold mb-2">مثال پاسخ:</p>
 
-        <pre class="bg-dark text-light rounded-3 p-3"><code>{
+        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
     "message": "اطلاعات حساب با موفقیت به‌روزرسانی شد.",
     "user": {
         "name": "Ali Ahmadi"
@@ -1737,7 +1737,7 @@ axios.defaults.withXSRFToken = true;</code></pre>
 
         <p class="fw-bold mb-2">مثال درخواست:</p>
 
-        <pre class="bg-dark text-light rounded-3 p-3"><code>{
+        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
     "current_password": "OldPassword123",
     "new_password": "NewPassword123",
     "new_password_confirmation": "NewPassword123"
@@ -1745,7 +1745,7 @@ axios.defaults.withXSRFToken = true;</code></pre>
 
         <p class="fw-bold mb-2">مثال پاسخ موفق:</p>
 
-        <pre class="bg-dark text-light rounded-3 p-3"><code>{
+        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
     "message": "رمز عبور با موفقیت تغییر یافت.",
     "data": {
         "password_changed": true
@@ -1833,7 +1833,7 @@ axios.defaults.withXSRFToken = true;</code></pre>
 
         <p class="fw-bold mb-2">مثال پاسخ:</p>
 
-        <pre class="bg-dark text-light rounded-3 p-3"><code>{
+        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
     "data": {
         "sessions": [
             {
@@ -1900,13 +1900,13 @@ axios.defaults.withXSRFToken = true;</code></pre>
 
         <p class="fw-bold mb-2">مثال درخواست:</p>
 
-        <pre class="bg-dark text-light rounded-3 p-3"><code>{
+        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
     "password": "CurrentPassword123"
 }</code></pre>
 
         <p class="fw-bold mb-2">مثال پاسخ:</p>
 
-        <pre class="bg-dark text-light rounded-3 p-3"><code>{
+        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
     "message": "تمام نشست‌های دیگر با موفقیت خارج شدند.",
     "data": {
         "refresh": true
@@ -1985,7 +1985,7 @@ axios.defaults.withXSRFToken = true;</code></pre>
 
         <p class="fw-bold mb-2">مثال پاسخ:</p>
 
-        <pre class="bg-dark text-light rounded-3 p-3"><code>{
+        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
     "data": {
         "activities": [
             {
@@ -2012,7 +2012,7 @@ axios.defaults.withXSRFToken = true;</code></pre>
 
 
     <div class="border-top mt-5 pt-4 d-flex justify-content-between">
-        <a href="?page=account-security" data-page="account-security" class="btn py-2 px-4 small border-dark">
+        <a href="?page=account-security" data-page="account-security" class="btn py-2 px-4 small border">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="m9 18 6-6-6-6" />
             </svg>

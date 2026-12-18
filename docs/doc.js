@@ -27,9 +27,11 @@ async function loadPage(page, updateHistory = true) {
 
         if (location.hash) {
             requestAnimationFrame(() => {
-                const target = document.querySelector(location.hash);
+                const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+
                 if (target) {
                     const top = target.getBoundingClientRect().top + window.scrollY - 30;
+
                     window.scrollTo({
                         top,
                         behavior: 'smooth'
