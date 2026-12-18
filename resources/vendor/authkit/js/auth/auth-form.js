@@ -10,7 +10,7 @@ export default function initAuthForm({
     submitBtnId = '',
     loading = true,
     loadingSize = '14px',
-    actionDelay = 700,
+    actionDelay = 1500,
     successMessage = 'موفق',
 } = {}) {
 

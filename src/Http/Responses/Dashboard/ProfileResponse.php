@@ -30,19 +30,9 @@ class ProfileResponse
     // ------------------------------------
     public function update($user)
     {
-        if (config('authkit.app_mode') === 'api') {
-            return response()->json([
-                'message' => 'اطلاعات حساب با موفقیت به‌روزرسانی شد.',
-                'user' => [
-                    'name' => $user->name,
-                ],
-            ]);
-        }
-
         return response()->json([
             'message' => 'اطلاعات حساب با موفقیت به‌روزرسانی شد.',
             'data' => [
-                'redirect' => route('dashboard'),
                 'user' => [
                     'name' => $user->name,
                 ],

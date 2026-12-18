@@ -751,7 +751,7 @@ axios.defaults.withXSRFToken = true;</code></pre>
         <!-- ------------------------------------- -->
         <!-- Authenticated Forgot Password -->
         <!-- ------------------------------------- -->
-        <h5 id="authenticated-reset" class="fw-bold mb-3"  style="margin-top: 100px;">۳. ارسال لینک بازیابی برای کاربر واردشده</h5>
+        <h5 id="authenticated-reset" class="fw-bold mb-3" style="margin-top: 100px;">۳. ارسال لینک بازیابی برای کاربر واردشده</h5>
         <p class="text-secondary lh-lg">
             این Endpoint برای کاربرانی در نظر گرفته شده است که وارد حساب خود شده‌اند و می‌خواهند لینک بازیابی رمز عبور را به ایمیل ثبت‌شده در حسابشان دریافت کنند. در این درخواست نیازی به ارسال ایمیل نیست؛ ایمیل از حساب
             کاربر احراز هویت‌شده دریافت می‌شود.
@@ -1108,189 +1108,189 @@ axios.defaults.withXSRFToken = true;</code></pre>
 
 
 
-<!-- ------------------------------------- -->
-<!-- Two Factor Authentication -->
-<!-- ------------------------------------- -->
-<section id="two-factor" style="margin-top: 100px;">
-
-    <h3 class="fw-bold mb-3">۴. تأیید هویت دومرحله‌ای</h3>
-
-    <p class="text-secondary lh-lg">
-        AuthKit امکان فعال‌سازی تأیید هویت دومرحله‌ای، ورود با کد یک‌بارمصرف و مدیریت کدهای بازیابی را فراهم می‌کند.
-        برای مدیریت تنظیمات این قابلیت، کاربر باید وارد حساب خود شده و تأیید رمز عبور را انجام داده باشد.
-    </p>
-
-
     <!-- ------------------------------------- -->
-    <!-- Challenge -->
+    <!-- Two Factor Authentication -->
     <!-- ------------------------------------- -->
-    <h5 id="two-factor-challenge" class="fw-bold mb-3" style="margin-top: 60px;">
-        ۱. تأیید هویت هنگام ورود
-    </h5>
+    <section id="two-factor" style="margin-top: 100px;">
 
-    <!-- GET Challenge -->
-    <h6 class="fw-bold mt-4">بررسی وضعیت Challenge</h6>
+        <h3 class="fw-bold mb-3">۴. تأیید هویت دومرحله‌ای</h3>
 
-    <table class="table table-bordered align-middle" dir="ltr">
-        <tbody>
-            <tr>
-                <th>Method</th>
-                <td>GET</td>
-            </tr>
-            <tr>
-                <th>URL</th>
-                <td>/api/2fa/challenge</td>
-            </tr>
-            <tr>
-                <th>Access</th>
-                <td>Guest</td>
-            </tr>
-        </tbody>
-    </table>
+        <p class="text-secondary lh-lg">
+            AuthKit امکان فعال‌سازی تأیید هویت دومرحله‌ای، ورود با کد یک‌بارمصرف و مدیریت کدهای بازیابی را فراهم می‌کند.
+            برای مدیریت تنظیمات این قابلیت، کاربر باید وارد حساب خود شده و تأیید رمز عبور را انجام داده باشد.
+        </p>
 
-    <p class="text-secondary lh-lg">
-        این Endpoint وضعیت درخواست تأیید دومرحله‌ای را در Session بررسی می‌کند. در صورت معتبر بودن درخواست، پاسخ زیر برگردانده می‌شود:
-    </p>
 
-    <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
+        <!-- ------------------------------------- -->
+        <!-- Challenge -->
+        <!-- ------------------------------------- -->
+        <h5 id="two-factor-challenge" class="fw-bold mb-3" style="margin-top: 60px;">
+            ۱. تأیید هویت هنگام ورود
+        </h5>
+
+        <!-- GET Challenge -->
+        <h6 class="fw-bold mt-4">بررسی وضعیت Challenge</h6>
+
+        <table class="table table-bordered align-middle" dir="ltr">
+            <tbody>
+                <tr>
+                    <th>Method</th>
+                    <td>GET</td>
+                </tr>
+                <tr>
+                    <th>URL</th>
+                    <td>/api/2fa/challenge</td>
+                </tr>
+                <tr>
+                    <th>Access</th>
+                    <td>Guest</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p class="text-secondary lh-lg">
+            این Endpoint وضعیت درخواست تأیید دومرحله‌ای را در Session بررسی می‌کند. در صورت معتبر بودن درخواست، پاسخ زیر برگردانده می‌شود:
+        </p>
+
+        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
     "message": "درخواست تأیید دومرحله‌ای معتبر است.",
     "data": {
         "two_factor_challenge": true
     }
 }</code></pre>
 
-    <p class="text-secondary lh-lg">
-        در صورت پایان مهلت Challenge، اطلاعات مربوط به آن از Session حذف شده و پاسخ با وضعیت <code>401</code> برگردانده می‌شود.
-    </p>
+        <p class="text-secondary lh-lg">
+            در صورت پایان مهلت Challenge، اطلاعات مربوط به آن از Session حذف شده و پاسخ با وضعیت <code>401</code> برگردانده می‌شود.
+        </p>
 
-    <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
+        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
     "message": "مهلت تأیید دومرحله‌ای به پایان رسیده است. لطفاً دوباره وارد حساب خود شوید."
 }</code></pre>
 
 
-    <!-- POST Challenge -->
-    <h6 class="fw-bold mt-5">تأیید کد دومرحله‌ای</h6>
+        <!-- POST Challenge -->
+        <h6 class="fw-bold mt-5">تأیید کد دومرحله‌ای</h6>
 
-    <table class="table table-bordered align-middle" dir="ltr">
-        <tbody>
-            <tr>
-                <th>Method</th>
-                <td>POST</td>
-            </tr>
-            <tr>
-                <th>URL</th>
-                <td>/api/2fa/challenge</td>
-            </tr>
-            <tr>
-                <th>Access</th>
-                <td>Guest</td>
-            </tr>
-        </tbody>
-    </table>
+        <table class="table table-bordered align-middle" dir="ltr">
+            <tbody>
+                <tr>
+                    <th>Method</th>
+                    <td>POST</td>
+                </tr>
+                <tr>
+                    <th>URL</th>
+                    <td>/api/2fa/challenge</td>
+                </tr>
+                <tr>
+                    <th>Access</th>
+                    <td>Guest</td>
+                </tr>
+            </tbody>
+        </table>
 
-    <p class="text-secondary lh-lg">
-        این Endpoint کد واردشده را بررسی می‌کند. کاربر می‌تواند از کد یک‌بارمصرف برنامه احراز هویت یا یکی از کدهای بازیابی استفاده کند.
-    </p>
+        <p class="text-secondary lh-lg">
+            این Endpoint کد واردشده را بررسی می‌کند. کاربر می‌تواند از کد یک‌بارمصرف برنامه احراز هویت یا یکی از کدهای بازیابی استفاده کند.
+        </p>
 
-    <table class="table table-bordered align-middle">
-        <thead class="table-light">
-            <tr>
-                <th>پارامتر</th>
-                <th>نوع</th>
-                <th>الزامی</th>
-                <th>توضیحات</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><code>code</code></td>
-                <td>string</td>
-                <td>بله</td>
-                <td>کد یک‌بارمصرف یا کد بازیابی</td>
-            </tr>
-        </tbody>
-    </table>
+        <table class="table table-bordered align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>پارامتر</th>
+                    <th>نوع</th>
+                    <th>الزامی</th>
+                    <th>توضیحات</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>code</code></td>
+                    <td>string</td>
+                    <td>بله</td>
+                    <td>کد یک‌بارمصرف یا کد بازیابی</td>
+                </tr>
+            </tbody>
+        </table>
 
-    <p class="text-secondary">مثال درخواست:</p>
+        <p class="text-secondary">مثال درخواست:</p>
 
-    <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
+        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
     "code": "123456"
 }</code></pre>
 
-    <p class="text-secondary">پاسخ موفق:</p>
+        <p class="text-secondary">پاسخ موفق:</p>
 
-    <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
+        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
     "message": "ورود دومرحله‌ای با موفقیت انجام شد.",
     "data": {
         "authenticated": true
     }
 }</code></pre>
 
-    <p class="text-secondary lh-lg">
-        پس از تأیید موفق، کاربر وارد حساب خود می‌شود و اطلاعات Challenge از Session حذف می‌شوند. در صورت استفاده از کد بازیابی، آن کد نیز از فهرست کدهای قابل استفاده حذف خواهد شد.
-    </p>
+        <p class="text-secondary lh-lg">
+            پس از تأیید موفق، کاربر وارد حساب خود می‌شود و اطلاعات Challenge از Session حذف می‌شوند. در صورت استفاده از کد بازیابی، آن کد نیز از فهرست کدهای قابل استفاده حذف خواهد شد.
+        </p>
 
-    <p class="text-secondary">خطاهای احتمالی:</p>
+        <p class="text-secondary">خطاهای احتمالی:</p>
 
-    <table class="table table-bordered align-middle">
-        <thead class="table-light">
-            <tr>
-                <th>وضعیت</th>
-                <th>توضیحات</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><code>422</code></td>
-                <td>کد واردشده نامعتبر است یا درخواست Challenge اعتبار ندارد یا منقضی شده است.</td>
-            </tr>
-        </tbody>
-    </table>
+        <table class="table table-bordered align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>وضعیت</th>
+                    <th>توضیحات</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>422</code></td>
+                    <td>کد واردشده نامعتبر است یا درخواست Challenge اعتبار ندارد یا منقضی شده است.</td>
+                </tr>
+            </tbody>
+        </table>
 
-    <p class="text-secondary lh-lg">
-        مهلت اعتبار درخواست Challenge از طریق گزینه <code>challenge_expire_minutes</code> در بخش <code>two_factor</code> فایل <code>config/authkit.php</code> قابل تنظیم است.
-    </p>
-
-
-    <!-- ------------------------------------- -->
-    <!-- Two Factor Management -->
-    <!-- ------------------------------------- -->
-    <h5 id="two-factor-management" class="fw-bold mb-3" style="margin-top: 80px;">
-        ۲. مدیریت تأیید هویت دومرحله‌ای
-    </h5>
-
-    <p class="text-secondary lh-lg">
-        تمام Endpointهای این بخش نیازمند احراز هویت هستند و Middleware مربوط به <code>password.confirm</code> نیز برای آن‌ها اعمال می‌شود.
-    </p>
+        <p class="text-secondary lh-lg">
+            مهلت اعتبار درخواست Challenge از طریق گزینه <code>challenge_expire_minutes</code> در بخش <code>two_factor</code> فایل <code>config/authkit.php</code> قابل تنظیم است.
+        </p>
 
 
-    <!-- GET 2FA -->
-    <h6 class="fw-bold mt-5">دریافت وضعیت و اطلاعات راه‌اندازی</h6>
+        <!-- ------------------------------------- -->
+        <!-- Two Factor Management -->
+        <!-- ------------------------------------- -->
+        <h5 id="two-factor-management" class="fw-bold mb-3" style="margin-top: 80px;">
+            ۲. مدیریت تأیید هویت دومرحله‌ای
+        </h5>
 
-    <table class="table table-bordered align-middle" dir="ltr">
-        <tbody>
-            <tr>
-                <th>Method</th>
-                <td>GET</td>
-            </tr>
-            <tr>
-                <th>URL</th>
-                <td>/api/2fa</td>
-            </tr>
-            <tr>
-                <th>Access</th>
-                <td>Authenticated</td>
-            </tr>
-        </tbody>
-    </table>
+        <p class="text-secondary lh-lg">
+            تمام Endpointهای این بخش نیازمند احراز هویت هستند و Middleware مربوط به <code>password.confirm</code> نیز برای آن‌ها اعمال می‌شود.
+        </p>
 
-    <p class="text-secondary lh-lg">
-        این Endpoint وضعیت تأیید هویت دومرحله‌ای حساب را بررسی می‌کند. اگر این قابلیت فعال نباشد، اطلاعات لازم برای راه‌اندازی، شامل Secret و آدرس QR، در اختیار کاربر قرار می‌گیرد.
-    </p>
 
-    <p class="text-secondary">نمونه پاسخ در صورت غیرفعال بودن:</p>
+        <!-- GET 2FA -->
+        <h6 class="fw-bold mt-5">دریافت وضعیت و اطلاعات راه‌اندازی</h6>
 
-    <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
+        <table class="table table-bordered align-middle" dir="ltr">
+            <tbody>
+                <tr>
+                    <th>Method</th>
+                    <td>GET</td>
+                </tr>
+                <tr>
+                    <th>URL</th>
+                    <td>/api/2fa</td>
+                </tr>
+                <tr>
+                    <th>Access</th>
+                    <td>Authenticated</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p class="text-secondary lh-lg">
+            این Endpoint وضعیت تأیید هویت دومرحله‌ای حساب را بررسی می‌کند. اگر این قابلیت فعال نباشد، اطلاعات لازم برای راه‌اندازی، شامل Secret و آدرس QR، در اختیار کاربر قرار می‌گیرد.
+        </p>
+
+        <p class="text-secondary">نمونه پاسخ در صورت غیرفعال بودن:</p>
+
+        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
     "message": "اطلاعات راه‌اندازی تأیید دومرحله‌ای دریافت شد.",
     "data": {
         "enabled": false,
@@ -1299,89 +1299,89 @@ axios.defaults.withXSRFToken = true;</code></pre>
     }
 }</code></pre>
 
-    <p class="text-secondary">نمونه پاسخ در صورت فعال بودن:</p>
+        <p class="text-secondary">نمونه پاسخ در صورت فعال بودن:</p>
 
-    <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
+        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
     "message": "تأیید هویت دومرحله‌ای فعال است.",
     "data": {
         "enabled": true
     }
 }</code></pre>
 
-    <p class="text-secondary lh-lg">
-        اطلاعات راه‌اندازی به‌صورت موقت در Session نگهداری می‌شوند و پس از پایان مهلت تعیین‌شده قابل استفاده نخواهند بود.
-    </p>
+        <p class="text-secondary lh-lg">
+            اطلاعات راه‌اندازی به‌صورت موقت در Session نگهداری می‌شوند و پس از پایان مهلت تعیین‌شده قابل استفاده نخواهند بود.
+        </p>
 
-    <p class="text-secondary">خطاهای احتمالی:</p>
+        <p class="text-secondary">خطاهای احتمالی:</p>
 
-    <table class="table table-bordered align-middle">
-        <thead class="table-light">
-            <tr>
-                <th>وضعیت</th>
-                <th>توضیحات</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><code>422</code></td>
-                <td>فرآیند راه‌اندازی تأیید دومرحله‌ای منقضی شده است.</td>
-            </tr>
-        </tbody>
-    </table>
+        <table class="table table-bordered align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>وضعیت</th>
+                    <th>توضیحات</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>422</code></td>
+                    <td>فرآیند راه‌اندازی تأیید دومرحله‌ای منقضی شده است.</td>
+                </tr>
+            </tbody>
+        </table>
 
 
-    <!-- POST Enable -->
-    <h6 class="fw-bold mt-5">فعال‌سازی تأیید دومرحله‌ای</h6>
+        <!-- POST Enable -->
+        <h6 class="fw-bold mt-5">فعال‌سازی تأیید دومرحله‌ای</h6>
 
-    <table class="table table-bordered align-middle" dir="ltr">
-        <tbody>
-            <tr>
-                <th>Method</th>
-                <td>POST</td>
-            </tr>
-            <tr>
-                <th>URL</th>
-                <td>/api/2fa/enable</td>
-            </tr>
-            <tr>
-                <th>Access</th>
-                <td>Authenticated</td>
-            </tr>
-        </tbody>
-    </table>
+        <table class="table table-bordered align-middle" dir="ltr">
+            <tbody>
+                <tr>
+                    <th>Method</th>
+                    <td>POST</td>
+                </tr>
+                <tr>
+                    <th>URL</th>
+                    <td>/api/2fa/enable</td>
+                </tr>
+                <tr>
+                    <th>Access</th>
+                    <td>Authenticated</td>
+                </tr>
+            </tbody>
+        </table>
 
-    <p class="text-secondary lh-lg">
-        کاربر پس از افزودن حساب خود به برنامه احراز هویت، کد شش‌رقمی تولیدشده را ارسال می‌کند. در صورت معتبر بودن کد، تأیید دومرحله‌ای فعال شده و کدهای بازیابی تولید می‌شوند.
-    </p>
+        <p class="text-secondary lh-lg">
+            کاربر پس از افزودن حساب خود به برنامه احراز هویت، کد شش‌رقمی تولیدشده را ارسال می‌کند. در صورت معتبر بودن کد، تأیید دومرحله‌ای فعال شده و کدهای بازیابی تولید می‌شوند.
+        </p>
 
-    <table class="table table-bordered align-middle">
-        <thead class="table-light">
-            <tr>
-                <th>پارامتر</th>
-                <th>نوع</th>
-                <th>الزامی</th>
-                <th>توضیحات</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><code>code</code></td>
-                <td>string</td>
-                <td>بله</td>
-                <td>کد شش‌رقمی برنامه احراز هویت</td>
-            </tr>
-        </tbody>
-    </table>
+        <table class="table table-bordered align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>پارامتر</th>
+                    <th>نوع</th>
+                    <th>الزامی</th>
+                    <th>توضیحات</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>code</code></td>
+                    <td>string</td>
+                    <td>بله</td>
+                    <td>کد شش‌رقمی برنامه احراز هویت</td>
+                </tr>
+            </tbody>
+        </table>
 
-    <p class="text-secondary">مثال درخواست:</p>
+        <p class="text-secondary">مثال درخواست:</p>
 
-    <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
+        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
     "code": "123456"
 }</code></pre>
 
-    <p class="text-secondary">پاسخ موفق:</p>
+        <p class="text-secondary">پاسخ موفق:</p>
 
-    <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
+        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
     "message": "تأیید هویت دومرحله‌ای با موفقیت فعال شد.",
     "data": {
         "enabled": true,
@@ -1392,114 +1392,115 @@ axios.defaults.withXSRFToken = true;</code></pre>
     }
 }</code></pre>
 
-    <p class="text-secondary lh-lg">
-        کدهای بازیابی به‌صورت هش‌شده ذخیره می‌شوند و فقط هنگام تولید در اختیار کاربر قرار می‌گیرند. کاربر باید آن‌ها را در محل امنی نگهداری کند.
-    </p>
+        <p class="text-secondary lh-lg">
+            کدهای بازیابی به‌صورت هش‌شده ذخیره می‌شوند و فقط هنگام تولید در اختیار کاربر قرار می‌گیرند. کاربر باید آن‌ها را در محل امنی نگهداری کند.
+        </p>
 
-    <p class="text-secondary">خطاهای احتمالی:</p>
+        <p class="text-secondary">خطاهای احتمالی:</p>
 
-    <table class="table table-bordered align-middle">
-        <thead class="table-light">
-            <tr>
-                <th>وضعیت</th>
-                <th>توضیحات</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><code>422</code></td>
-                <td>کد واردشده نامعتبر است.</td>
-            </tr>
-            <tr>
-                <td><code>422</code></td>
-                <td>تأیید هویت دومرحله‌ای از قبل برای حساب فعال است.</td>
-            </tr>
-            <tr>
-                <td><code>422</code></td>
-                <td>مهلت راه‌اندازی تأیید دومرحله‌ای به پایان رسیده است.</td>
-            </tr>
-        </tbody>
-    </table>
+        <table class="table table-bordered align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>وضعیت</th>
+                    <th>توضیحات</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>422</code></td>
+                    <td>کد واردشده نامعتبر است.</td>
+                </tr>
+                <tr>
+                    <td><code>422</code></td>
+                    <td>تأیید هویت دومرحله‌ای از قبل برای حساب فعال است.</td>
+                </tr>
+                <tr>
+                    <td><code>422</code></td>
+                    <td>مهلت راه‌اندازی تأیید دومرحله‌ای به پایان رسیده است.</td>
+                </tr>
+            </tbody>
+        </table>
 
 
-    <!-- POST Disable -->
-    <h6 class="fw-bold mt-5">غیرفعال‌سازی تأیید دومرحله‌ای</h6>
+        <!-- POST Disable -->
+        <h6 class="fw-bold mt-5">غیرفعال‌سازی تأیید دومرحله‌ای</h6>
 
-    <table class="table table-bordered align-middle" dir="ltr">
-        <tbody>
-            <tr>
-                <th>Method</th>
-                <td>POST</td>
-            </tr>
-            <tr>
-                <th>URL</th>
-                <td>/api/2fa/disable</td>
-            </tr>
-            <tr>
-                <th>Access</th>
-                <td>Authenticated</td>
-            </tr>
-        </tbody>
-    </table>
+        <table class="table table-bordered align-middle" dir="ltr">
+            <tbody>
+                <tr>
+                    <th>Method</th>
+                    <td>POST</td>
+                </tr>
+                <tr>
+                    <th>URL</th>
+                    <td>/api/2fa/disable</td>
+                </tr>
+                <tr>
+                    <th>Access</th>
+                    <td>Authenticated</td>
+                </tr>
+            </tbody>
+        </table>
 
-    <p class="text-secondary lh-lg">
-        این Endpoint تأیید دومرحله‌ای را غیرفعال کرده و Secret و کدهای بازیابی ذخیره‌شده را حذف می‌کند. همچنین توکن Remember کاربر تغییر می‌کند و در صورت استفاده از درایور دیتابیس برای Session، نشست‌های دیگر کاربر نیز نامعتبر می‌شوند.
-    </p>
+        <p class="text-secondary lh-lg">
+            این Endpoint تأیید دومرحله‌ای را غیرفعال کرده و Secret و کدهای بازیابی ذخیره‌شده را حذف می‌کند. همچنین توکن Remember کاربر تغییر می‌کند و در صورت استفاده از درایور دیتابیس برای Session، نشست‌های دیگر کاربر
+            نیز نامعتبر می‌شوند.
+        </p>
 
-    <p class="text-secondary">پاسخ موفق:</p>
+        <p class="text-secondary">پاسخ موفق:</p>
 
-    <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
+        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
     "message": "تأیید هویت دومرحله‌ای با موفقیت غیرفعال شد.",
     "data": {
         "enabled": false
     }
 }</code></pre>
 
-    <p class="text-secondary">خطاهای احتمالی:</p>
+        <p class="text-secondary">خطاهای احتمالی:</p>
 
-    <table class="table table-bordered align-middle">
-        <thead class="table-light">
-            <tr>
-                <th>وضعیت</th>
-                <th>توضیحات</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><code>403</code></td>
-                <td>تأیید هویت دومرحله‌ای برای حساب فعال نیست.</td>
-            </tr>
-        </tbody>
-    </table>
+        <table class="table table-bordered align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>وضعیت</th>
+                    <th>توضیحات</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>403</code></td>
+                    <td>تأیید هویت دومرحله‌ای برای حساب فعال نیست.</td>
+                </tr>
+            </tbody>
+        </table>
 
 
-    <!-- POST Regenerate -->
-    <h6 class="fw-bold mt-5">تولید مجدد کدهای بازیابی</h6>
+        <!-- POST Regenerate -->
+        <h6 class="fw-bold mt-5">تولید مجدد کدهای بازیابی</h6>
 
-    <table class="table table-bordered align-middle" dir="ltr">
-        <tbody>
-            <tr>
-                <th>Method</th>
-                <td>POST</td>
-            </tr>
-            <tr>
-                <th>URL</th>
-                <td>/api/2fa/regenerate</td>
-            </tr>
-            <tr>
-                <th>Access</th>
-                <td>Authenticated</td>
-            </tr>
-        </tbody>
-    </table>
+        <table class="table table-bordered align-middle" dir="ltr">
+            <tbody>
+                <tr>
+                    <th>Method</th>
+                    <td>POST</td>
+                </tr>
+                <tr>
+                    <th>URL</th>
+                    <td>/api/2fa/regenerate</td>
+                </tr>
+                <tr>
+                    <th>Access</th>
+                    <td>Authenticated</td>
+                </tr>
+            </tbody>
+        </table>
 
-    <p class="text-secondary lh-lg">
-        این Endpoint مجموعه جدیدی از کدهای بازیابی تولید می‌کند. پس از تولید کدهای جدید، کدهای قبلی دیگر قابل استفاده نخواهند بود.
-    </p>
+        <p class="text-secondary lh-lg">
+            این Endpoint مجموعه جدیدی از کدهای بازیابی تولید می‌کند. پس از تولید کدهای جدید، کدهای قبلی دیگر قابل استفاده نخواهند بود.
+        </p>
 
-    <p class="text-secondary">پاسخ موفق:</p>
+        <p class="text-secondary">پاسخ موفق:</p>
 
-    <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
+        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
     "message": "کدهای بازیابی با موفقیت تولید شدند.",
     "data": {
         "recovery_codes": [
@@ -1509,40 +1510,40 @@ axios.defaults.withXSRFToken = true;</code></pre>
     }
 }</code></pre>
 
-    <p class="text-secondary">خطاهای احتمالی:</p>
+        <p class="text-secondary">خطاهای احتمالی:</p>
 
-    <table class="table table-bordered align-middle">
-        <thead class="table-light">
-            <tr>
-                <th>وضعیت</th>
-                <th>توضیحات</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><code>403</code></td>
-                <td>تأیید هویت دومرحله‌ای برای حساب فعال نیست.</td>
-            </tr>
-        </tbody>
-    </table>
+        <table class="table table-bordered align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>وضعیت</th>
+                    <th>توضیحات</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>403</code></td>
+                    <td>تأیید هویت دومرحله‌ای برای حساب فعال نیست.</td>
+                </tr>
+            </tbody>
+        </table>
 
 
-    <!-- ------------------------------------- -->
-    <!-- Two Factor Settings -->
-    <!-- ------------------------------------- -->
-    <h5 id="two-factor-settings" class="fw-bold mb-3" style="margin-top: 80px;">
-        ۳. تنظیمات و ملاحظات
-    </h5>
+        <!-- ------------------------------------- -->
+        <!-- Two Factor Settings -->
+        <!-- ------------------------------------- -->
+        <h5 id="two-factor-settings" class="fw-bold mb-3" style="margin-top: 80px;">
+            ۳. تنظیمات و ملاحظات
+        </h5>
 
-    <p class="text-secondary lh-lg">
-        مقادیر مربوط به مهلت Challenge، مهلت راه‌اندازی و تعداد و طول کدهای بازیابی از طریق بخش <code>two_factor</code> فایل <code>config/authkit.php</code> قابل تنظیم هستند.
-    </p>
+        <p class="text-secondary lh-lg">
+            مقادیر مربوط به مهلت Challenge، مهلت راه‌اندازی و تعداد و طول کدهای بازیابی از طریق بخش <code>two_factor</code> فایل <code>config/authkit.php</code> قابل تنظیم هستند.
+        </p>
 
-    <p class="text-secondary lh-lg">
-        در صورت فعال بودن قابلیت فعالیت‌های امنیتی، رویدادهای مرتبط با فعال‌سازی، غیرفعال‌سازی و مدیریت کدهای بازیابی ثبت شده و اعلان‌های امنیتی مربوطه ارسال می‌شوند.
-    </p>
+        <p class="text-secondary lh-lg">
+            در صورت فعال بودن قابلیت فعالیت‌های امنیتی، رویدادهای مرتبط با فعال‌سازی، غیرفعال‌سازی و مدیریت کدهای بازیابی ثبت شده و اعلان‌های امنیتی مربوطه ارسال می‌شوند.
+        </p>
 
-</section>
+    </section>
 
 
 
@@ -1665,8 +1666,10 @@ axios.defaults.withXSRFToken = true;</code></pre>
 
         <pre class="bg-body-secondary text-body rounded-3 p-3"><code>{
     "message": "اطلاعات حساب با موفقیت به‌روزرسانی شد.",
-    "user": {
-        "name": "Ali Ahmadi"
+    "data": {
+        "user": {
+            "name": "Ali Ahmadi"
+        }
     }
 }</code></pre>
 
@@ -1922,7 +1925,7 @@ axios.defaults.withXSRFToken = true;</code></pre>
         <!-- ------------------------------------- -->
         <!-- Security Activities -->
         <!-- ------------------------------------- -->
-        <h5 id="security-activities" class="fw-bold mb-3"  style="margin-top: 100px;">۴. فعالیت‌های امنیتی</h5>
+        <h5 id="security-activities" class="fw-bold mb-3" style="margin-top: 100px;">۴. فعالیت‌های امنیتی</h5>
 
         <p class="text-secondary lh-lg">
             کاربران می‌توانند آخرین رویدادهای امنیتی حساب خود را مشاهده کنند. این اطلاعات از اعلان‌های ثبت‌شده در سیستم لاراول دریافت می‌شوند.

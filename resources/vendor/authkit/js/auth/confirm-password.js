@@ -14,5 +14,4 @@ initAuthForm({
 // -------------------------------------
 initAuthForm({
     formId: 'password-reset-link-form',
-    actionDelay:3000
 });

@@ -49,7 +49,7 @@ if (copyBtn) {
             copyTimeout = setTimeout(() => {
                 copyIcon.classList.remove('d-none');
                 tickIcon.classList.add('d-none');
-            }, 2000);
+            }, 1500);
 
         } catch {
             notify.error('کپی کلید راه‌اندازی انجام نشد');
