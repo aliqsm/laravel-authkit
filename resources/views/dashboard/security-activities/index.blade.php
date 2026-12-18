@@ -2,26 +2,26 @@
 @section('page_title', 'فعالیت‌های امنیتی')
 
 
-
 @section('haed')
     <a href="{{ route('dashboard') }}" class="fw-medium fs-13 text-body text-decoration-none">
-        <x-authkit::icons.arrow-right-icon :width="21" :height="21" color="var(--secondary)" />
+        <x-authkit::icons.arrow-right-icon :width="21" :height="21" color="var(--bs-body-color)" />
         بازگشت
     </a>
-    <h1 class="fs-4 fw-bold mt-4">فعالیت‌های امنیتی</h1>
-    <p class="fs-13 text-secondary mb-0 lh-lg">سوابق ورود و تغییرات امنیتی حساب کاربری خود را مشاهده و بررسی کنید.</p>
+    <h1 class="text-body fs-4 fw-bold mt-4">فعالیت‌های امنیتی</h1>
+    <p class="text-body-secondary fs-13 mb-0 lh-lg">سوابق ورود و تغییرات امنیتی حساب کاربری خود را مشاهده و بررسی کنید.</p>
 @endsection
 
 
 
 @section('content')
-    <div class="card rounded-4">
+    <div class="card bg-body-secondary rounded-4">
 
         <!-- --------------------------------------- -->
         <!-- Card Header -->
         <!-- --------------------------------------- -->
-        <div class="card-header py-20 bg-transparent">
-            <h6 class="fs-14 fs-md-16 mb-0 fw-medium">۲۰ فعالیت امنیتی اخیر</h6>
+        <div class="card-header py-20 bg-transparent d-flex align-items-center justify-content-between">
+            <h6 class="fs-14 fs-md-16 mb-1 fw-medium">فعالیت‌های اخیر</h6>
+            <span class="text-body-secondary fs-12">{{ count($activities) }} رویداد اخیر</span>
         </div>
 
 
@@ -43,33 +43,33 @@
                         '2fa_recovery_codes_empty' => 'اتمام کدهای بازیابی',
                         default => $activity->data['title'] ?? 'فعالیت امنیتی',
                     };
-
-                    $isImportant = in_array($event, ['login_alert', 'password_changed', 'two_factor_disabled', '2fa_recovery_codes_empty']);
-                    $isFirst = $loop->first;
-                    $isLast = $loop->last;
                 @endphp
 
 
-                <div class="d-flex align-items-center gap-3 {{ $isFirst ? 'pb-16' : 'py-16' }} {{ $isLast ? 'pb-0' : 'border-bottom' }}">
-                    <!-- Icon -->
-                    <div class="d-flex align-items-center justify-content-center flex-shrink-0 rounded-3 bg-light" style="width: 45px; height: 45px;">
-                        <x-authkit::icons.security-icon color="var(--secondary)" />
+                <div class="d-flex align-items-center gap-3 {{ !$loop->last ? 'border-bottom pb-3 mb-3' : '' }}">
+
+                    <!-- Activity Icon -->
+                    <div class="d-flex align-items-center justify-content-center flex-shrink-0 rounded-3 bg-body-tertiary" style="width: 42px; height: 42px;">
+                        <x-authkit::icons.security-icon color="var(--bs-secondary-color)" />
                     </div>
 
                     <!-- Activity Information -->
                     <div class="flex-grow-1 overflow-hidden">
-                        <div class="d-flex align-items-center gap-2 flex-wrap">
-                            <span class="fw-medium fs-14 text-body">{{ $action }}</span>
-                            @if ($isImportant)
-                                <span class="badge bg-danger-subtle text-danger fw-medium fs-11">مهم</span>
-                            @endif
-                        </div>
-                        <span class="text-secondary fs-12 d-block mt-1">{{ $activity->created_at?->format('H:i - Y/m/d') }}</span>
+                        <span class="fw-medium fs-14 text-body">{{ $action }}</span>
+                        <span class="text-body-secondary fs-12 d-block mt-1">
+                            {{ $activity->created_at?->format('H:i') }}
+                            <span class="mx-1">·</span>
+                            {{ $activity->created_at?->format('Y/m/d') }}
+                        </span>
                     </div>
                 </div>
             @empty
                 <div class="text-center py-5">
-                    <span class="text-secondary fs-13">هنوز فعالیت امنیتی ثبت نشده است</span>
+                    <div class="d-flex align-items-center justify-content-center mx-auto rounded-circle bg-body-tertiary mb-3" style="width: 56px; height: 56px;">
+                        <x-authkit::icons.security-icon :width="26" :height="26" color="var(--bs-secondary-color)" />
+                    </div>
+                    <h6 class="fs-14 fw-medium text-body mb-2">هنوز فعالیتی ثبت نشده است</h6>
+                    <p class="text-body-secondary fs-13 mb-0">سوابق امنیتی حساب شما در این بخش نمایش داده می‌شوند.</p>
                 </div>
             @endforelse
         </div>

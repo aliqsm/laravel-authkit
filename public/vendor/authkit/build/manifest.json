@@ -1,204 +1,204 @@
 {
-  "_notify-B3vYytnj.js": {
-    "file": "assets/notify-B3vYytnj.js",
+  "_notify-CmFbsA1R.js": {
+    "file": "assets/notify-CmFbsA1R.js",
     "name": "notify"
   },
-  "resources/css/app.css": {
-    "file": "assets/app-BMVDJl92.css",
-    "src": "resources/css/app.css",
+  "resources/vendor/authkit/css/app.css": {
+    "file": "assets/app-Dv9liV0a.css",
+    "src": "resources/vendor/authkit/css/app.css",
     "isEntry": true,
     "name": "app",
     "names": [
       "app.css"
     ]
   },
-  "resources/css/custom-class/fs.css": {
+  "resources/vendor/authkit/css/custom-class/fs.css": {
     "file": "assets/fs-BsLfA9jf.css",
-    "src": "resources/css/custom-class/fs.css",
+    "src": "resources/vendor/authkit/css/custom-class/fs.css",
     "isEntry": true,
     "name": "fs",
     "names": [
       "fs.css"
     ]
   },
-  "resources/css/custom-class/margin.css": {
+  "resources/vendor/authkit/css/custom-class/margin.css": {
     "file": "assets/margin-4zUwhf99.css",
-    "src": "resources/css/custom-class/margin.css",
+    "src": "resources/vendor/authkit/css/custom-class/margin.css",
     "isEntry": true,
     "name": "margin",
     "names": [
       "margin.css"
     ]
   },
-  "resources/css/custom-class/padding.css": {
+  "resources/vendor/authkit/css/custom-class/padding.css": {
     "file": "assets/padding-DBD-vD2y.css",
-    "src": "resources/css/custom-class/padding.css",
+    "src": "resources/vendor/authkit/css/custom-class/padding.css",
     "isEntry": true,
     "name": "padding",
     "names": [
       "padding.css"
     ]
   },
-  "resources/css/layout.css": {
-    "file": "assets/layout-DBf5LoxO.css",
-    "src": "resources/css/layout.css",
+  "resources/vendor/authkit/css/layout.css": {
+    "file": "assets/layout-DIPukw2S.css",
+    "src": "resources/vendor/authkit/css/layout.css",
     "isEntry": true,
     "name": "layout",
     "names": [
       "layout.css"
     ]
   },
-  "resources/js/app.js": {
-    "file": "assets/app-82v6EwEu.js",
+  "resources/vendor/authkit/js/app.js": {
+    "file": "assets/app-B-Eonst3.js",
     "name": "app",
-    "src": "resources/js/app.js",
+    "src": "resources/vendor/authkit/js/app.js",
     "isEntry": true
   },
-  "resources/js/auth/auth-form.js": {
-    "file": "assets/auth-form-BWqooN3F.js",
+  "resources/vendor/authkit/js/auth/auth-form.js": {
+    "file": "assets/auth-form-DYDsvszM.js",
     "name": "auth-form",
-    "src": "resources/js/auth/auth-form.js",
+    "src": "resources/vendor/authkit/js/auth/auth-form.js",
     "isEntry": true,
     "imports": [
-      "_notify-B3vYytnj.js"
+      "_notify-CmFbsA1R.js"
     ]
   },
-  "resources/js/auth/confirm-password.js": {
-    "file": "assets/confirm-password-YTiQw8JW.js",
+  "resources/vendor/authkit/js/auth/confirm-password.js": {
+    "file": "assets/confirm-password-ONX8g6B0.js",
     "name": "confirm-password",
-    "src": "resources/js/auth/confirm-password.js",
+    "src": "resources/vendor/authkit/js/auth/confirm-password.js",
     "isEntry": true,
     "imports": [
-      "resources/js/auth/auth-form.js",
-      "_notify-B3vYytnj.js"
+      "resources/vendor/authkit/js/auth/auth-form.js",
+      "_notify-CmFbsA1R.js"
     ]
   },
-  "resources/js/auth/forgot-password.js": {
-    "file": "assets/forgot-password-CmNC3ThN.js",
+  "resources/vendor/authkit/js/auth/forgot-password.js": {
+    "file": "assets/forgot-password-CLaAuxrC.js",
     "name": "forgot-password",
-    "src": "resources/js/auth/forgot-password.js",
+    "src": "resources/vendor/authkit/js/auth/forgot-password.js",
     "isEntry": true,
     "imports": [
-      "resources/js/auth/auth-form.js",
-      "_notify-B3vYytnj.js"
+      "resources/vendor/authkit/js/auth/auth-form.js",
+      "_notify-CmFbsA1R.js"
     ]
   },
-  "resources/js/auth/login.js": {
-    "file": "assets/login-DLomDVsS.js",
+  "resources/vendor/authkit/js/auth/login.js": {
+    "file": "assets/login-ncqtFGLa.js",
     "name": "login",
-    "src": "resources/js/auth/login.js",
+    "src": "resources/vendor/authkit/js/auth/login.js",
     "isEntry": true,
     "imports": [
-      "resources/js/auth/auth-form.js",
-      "_notify-B3vYytnj.js"
+      "resources/vendor/authkit/js/auth/auth-form.js",
+      "_notify-CmFbsA1R.js"
     ]
   },
-  "resources/js/auth/logout.js": {
-    "file": "assets/logout-DIY47-kz.js",
+  "resources/vendor/authkit/js/auth/logout.js": {
+    "file": "assets/logout-Cv7bsQaO.js",
     "name": "logout",
-    "src": "resources/js/auth/logout.js",
+    "src": "resources/vendor/authkit/js/auth/logout.js",
     "isEntry": true,
     "imports": [
-      "resources/js/auth/auth-form.js",
-      "_notify-B3vYytnj.js"
+      "resources/vendor/authkit/js/auth/auth-form.js",
+      "_notify-CmFbsA1R.js"
     ]
   },
-  "resources/js/auth/register.js": {
-    "file": "assets/register-BE3P91ZP.js",
+  "resources/vendor/authkit/js/auth/register.js": {
+    "file": "assets/register-dCJ1BUar.js",
     "name": "register",
-    "src": "resources/js/auth/register.js",
+    "src": "resources/vendor/authkit/js/auth/register.js",
     "isEntry": true,
     "imports": [
-      "resources/js/auth/auth-form.js",
-      "_notify-B3vYytnj.js"
+      "resources/vendor/authkit/js/auth/auth-form.js",
+      "_notify-CmFbsA1R.js"
     ]
   },
-  "resources/js/auth/reset-password.js": {
-    "file": "assets/reset-password-S3JA-k1i.js",
+  "resources/vendor/authkit/js/auth/reset-password.js": {
+    "file": "assets/reset-password-CvQsThmI.js",
     "name": "reset-password",
-    "src": "resources/js/auth/reset-password.js",
+    "src": "resources/vendor/authkit/js/auth/reset-password.js",
     "isEntry": true,
     "imports": [
-      "resources/js/auth/auth-form.js",
-      "_notify-B3vYytnj.js"
+      "resources/vendor/authkit/js/auth/auth-form.js",
+      "_notify-CmFbsA1R.js"
     ]
   },
-  "resources/js/auth/two-factor-challenge.js": {
-    "file": "assets/two-factor-challenge-OvNx8KmO.js",
+  "resources/vendor/authkit/js/auth/two-factor-challenge.js": {
+    "file": "assets/two-factor-challenge-QcKEVi8J.js",
     "name": "two-factor-challenge",
-    "src": "resources/js/auth/two-factor-challenge.js",
+    "src": "resources/vendor/authkit/js/auth/two-factor-challenge.js",
     "isEntry": true,
     "imports": [
-      "resources/js/auth/auth-form.js",
-      "_notify-B3vYytnj.js"
+      "resources/vendor/authkit/js/auth/auth-form.js",
+      "_notify-CmFbsA1R.js"
     ]
   },
-  "resources/js/auth/two-factor-setup.js": {
-    "file": "assets/two-factor-setup-B1VDs7k4.js",
+  "resources/vendor/authkit/js/auth/two-factor-setup.js": {
+    "file": "assets/two-factor-setup-BujfEAcX.js",
     "name": "two-factor-setup",
-    "src": "resources/js/auth/two-factor-setup.js",
+    "src": "resources/vendor/authkit/js/auth/two-factor-setup.js",
     "isEntry": true,
     "imports": [
-      "resources/js/auth/auth-form.js",
-      "_notify-B3vYytnj.js"
+      "resources/vendor/authkit/js/auth/auth-form.js",
+      "_notify-CmFbsA1R.js"
     ]
   },
-  "resources/js/auth/verification-email.js": {
-    "file": "assets/verification-email-BzLZMnPP.js",
+  "resources/vendor/authkit/js/auth/verification-email.js": {
+    "file": "assets/verification-email-DDMryA9r.js",
     "name": "verification-email",
-    "src": "resources/js/auth/verification-email.js",
+    "src": "resources/vendor/authkit/js/auth/verification-email.js",
     "isEntry": true,
     "imports": [
-      "resources/js/auth/auth-form.js",
-      "_notify-B3vYytnj.js"
+      "resources/vendor/authkit/js/auth/auth-form.js",
+      "_notify-CmFbsA1R.js"
     ]
   },
-  "resources/js/dashboard/change-password.js": {
-    "file": "assets/change-password-Dso5JtM7.js",
+  "resources/vendor/authkit/js/dashboard/change-password.js": {
+    "file": "assets/change-password-BIKyj30m.js",
     "name": "change-password",
-    "src": "resources/js/dashboard/change-password.js",
+    "src": "resources/vendor/authkit/js/dashboard/change-password.js",
     "isEntry": true,
     "imports": [
-      "resources/js/auth/auth-form.js",
-      "_notify-B3vYytnj.js"
+      "resources/vendor/authkit/js/auth/auth-form.js",
+      "_notify-CmFbsA1R.js"
     ]
   },
-  "resources/js/dashboard/disable-two-factor.js": {
-    "file": "assets/disable-two-factor-BD7Ehyu7.js",
+  "resources/vendor/authkit/js/dashboard/disable-two-factor.js": {
+    "file": "assets/disable-two-factor-DQNGc758.js",
     "name": "disable-two-factor",
-    "src": "resources/js/dashboard/disable-two-factor.js",
+    "src": "resources/vendor/authkit/js/dashboard/disable-two-factor.js",
     "isEntry": true,
     "imports": [
-      "_notify-B3vYytnj.js"
+      "_notify-CmFbsA1R.js"
     ]
   },
-  "resources/js/dashboard/regenerate-recovery-codes.js": {
-    "file": "assets/regenerate-recovery-codes-C5E3cIrV.js",
+  "resources/vendor/authkit/js/dashboard/regenerate-recovery-codes.js": {
+    "file": "assets/regenerate-recovery-codes-DeouMAPE.js",
     "name": "regenerate-recovery-codes",
-    "src": "resources/js/dashboard/regenerate-recovery-codes.js",
+    "src": "resources/vendor/authkit/js/dashboard/regenerate-recovery-codes.js",
     "isEntry": true,
     "imports": [
-      "_notify-B3vYytnj.js"
+      "_notify-CmFbsA1R.js"
     ]
   },
-  "resources/js/dashboard/terminate-other-sessions.js": {
-    "file": "assets/terminate-other-sessions-Dlk4PbQZ.js",
+  "resources/vendor/authkit/js/dashboard/terminate-other-sessions.js": {
+    "file": "assets/terminate-other-sessions-Cvock6wN.js",
     "name": "terminate-other-sessions",
-    "src": "resources/js/dashboard/terminate-other-sessions.js",
+    "src": "resources/vendor/authkit/js/dashboard/terminate-other-sessions.js",
     "isEntry": true,
     "imports": [
-      "resources/js/auth/auth-form.js",
-      "_notify-B3vYytnj.js"
+      "resources/vendor/authkit/js/auth/auth-form.js",
+      "_notify-CmFbsA1R.js"
     ]
   },
-  "resources/js/dashboard/update-profile.js": {
-    "file": "assets/update-profile-DUHl4qZI.js",
+  "resources/vendor/authkit/js/dashboard/update-profile.js": {
+    "file": "assets/update-profile-9h7EQxO5.js",
     "name": "update-profile",
-    "src": "resources/js/dashboard/update-profile.js",
+    "src": "resources/vendor/authkit/js/dashboard/update-profile.js",
     "isEntry": true,
     "imports": [
-      "resources/js/auth/auth-form.js",
-      "_notify-B3vYytnj.js"
+      "resources/vendor/authkit/js/auth/auth-form.js",
+      "_notify-CmFbsA1R.js"
     ]
   }
 }

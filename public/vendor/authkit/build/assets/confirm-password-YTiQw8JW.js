@@ -1,1 +1,0 @@
-import{i as o}from"./auth-form-BWqooN3F.js";import"./notify-B3vYytnj.js";o({formId:"confirm-password-form",successMessage:"عملیات موفق"});o({formId:"password-reset-link-form",loadingColor:"#000",actionDelay:3e3});

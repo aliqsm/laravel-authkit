@@ -44,49 +44,42 @@ class AuthKitServiceProvider extends ServiceProvider
         ], 'authkit-config');
 
 
+
         // -------------------------------------
         // Source Assets
         // -------------------------------------
         $this->publishes([
-            __DIR__ . '/../resources/css' => resource_path('vendor/authkit/css'),
-            __DIR__ . '/../resources/js' => resource_path('vendor/authkit/js'),
+            __DIR__ . '/../resources/vendor/authkit/css' => resource_path('vendor/authkit/css'),
+            __DIR__ . '/../resources/vendor/authkit/js' => resource_path('vendor/authkit/js'),
         ], 'authkit-assets');
 
         $this->publishes([
-            __DIR__ . '/../public/build' => public_path('vendor/authkit/build'),
+            __DIR__ . '/../public/vendor/authkit/build' => public_path('vendor/authkit/build'),
         ], 'authkit-build');
+
 
 
         // -------------------------------------
         // Views & Components
         // -------------------------------------
         $this->loadViewsFrom(__DIR__ . '/../resources/views', 'authkit');
+        $this->publishes([__DIR__ . '/../resources/views' => resource_path('views/vendor/authkit')], 'authkit-views');
+        Blade::anonymousComponentPath(__DIR__ . '/../resources/views/components', 'authkit');
 
-        $this->publishes([
-            __DIR__ . '/../resources/views' => resource_path('views/vendor/authkit'),
-        ], 'authkit-views');
-
-        Blade::anonymousComponentPath(
-            __DIR__ . '/../resources/views/components',
-            'authkit'
-        );
 
 
         // -------------------------------------
         // Migrations
         // -------------------------------------
         $this->loadMigrationsFrom(__DIR__ . '/../database/migrations');
+        $this->publishesMigrations([__DIR__ . '/../database/migrations' => database_path('migrations')], 'authkit-migrations');
 
-        $this->publishesMigrations([
-            __DIR__ . '/../database/migrations' => database_path('migrations'),
-        ], 'authkit-migrations');
 
 
         // -------------------------------------
         // Routes
         // -------------------------------------
         $appMode = config('authkit.app_mode', 'web');
-
         if ($appMode === 'web') {
             $this->loadRoutesFrom(__DIR__ . '/../routes/web.php');
         } elseif ($appMode === 'api') {

@@ -7,13 +7,29 @@
     <title>{{ env('APP_NAME') }}</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="shortcut icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
-    @authkitVite(['resources/css/app.css', 'resources/js/app.js', 'resources/js/auth/logout.js'])
+    @authkitVite(['resources/vendor/authkit/css/app.css', 'resources/vendor/authkit/js/app.js'])
     @include('authkit::components.font')
 </head>
 
-<body class="bg-light">
-
+<body>
     <div class="container-fluid">
+        <!-- ------------------------------------ -->
+        <!-- theme icon -->
+        <!-- ------------------------------------ -->
+        <div class="position-relative">
+            <button type="button" class="btn border-0 p-2 position-absolute" style="top: 15px;left:10px" onclick="changeAuthkitTheme()">
+                <span id="moon-icon">
+                    <x-icons.moon-icon :width="22" :height="22" color="currentColor" />
+                </span>
+                <span id="sun-icon">
+                    <x-icons.sun-icon :width="22" :height="22" color="currentColor" />
+                </span>
+            </button>
+        </div>
+
+        <!-- ------------------------------------ -->
+        <!-- Content -->
+        <!-- ------------------------------------ -->
         <div class="authkit-dashboard-layout container px-1 py-3">
             <div class="mt-30 ms-1">
                 @yield('haed')
@@ -23,7 +39,6 @@
             </div>
         </div>
     </div>
-
 </body>
 
 </html>
