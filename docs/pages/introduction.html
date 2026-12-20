@@ -1,73 +1,71 @@
 <div data-title="معرفی">
-    <div class="border-bottom pb-4 mb-5">
-        <h1 class="fw-bold">Laravel AuthKit</h1>
+    <div class="page-header pb-4 mb-5 border-bottom">
+        <h1>Laravel AuthKit</h1>
+        <p class="fs-6 text-secondary mb-0">احراز هویت و مدیریت حساب کاربری برای Laravel: ثبت‌نام، ورود، تأیید ایمیل، بازیابی رمز عبور و تأیید دومرحله‌ای.</p>
     </div>
 
-    <section>
-        <h4 class="fw-bold mb-3">معرفی</h4>
-        <p class="text-secondary lh-lg">
-            Laravel AuthKit مجموعه‌ای از ابزارها و قابلیت‌های آماده برای مدیریت احراز هویت و حساب‌های کاربری در Laravel است. این پکیج بخش‌های مختلف احراز هویت را در یک ساختار منسجم گردآوری کرده است تا بتوانید به‌سادگی
-            امکاناتی مانند ثبت‌نام، ورود، بازیابی رمز عبور و تأیید دومرحله‌ای را به پروژه خود اضافه کنید.
-        </p>
-        <p class="text-secondary lh-lg">
-            تمام منطق مربوط به احراز هویت، کنترلرها، اعتبارسنجی درخواست‌ها و مدیریت پاسخ‌ها درون پکیج پیاده‌سازی شده‌اند. بنابراین نیازی نیست این بخش‌ها را در هر پروژه از ابتدا بنویسید یا فایل‌های داخلی پکیج را به پروژه
-            خود منتقل کنید.
-        </p>
-    </section>
+    <p>
+        پکیج Laravel AuthKit مجموعه‌ای از ابزارها و قابلیت‌های آماده برای مدیریت احراز هویت و حساب‌های کاربری در Laravel است. این پکیج بخش‌های مختلف احراز هویت را در یک ساختار منسجم گردآوری کرده است تا بتوانید به‌سادگی
+        امکاناتی مانند ثبت‌نام، ورود، بازیابی رمز عبور و تأیید دومرحله‌ای را به پروژه خود اضافه کنید.
+        تمام منطق مربوط به احراز هویت، کنترلرها، اعتبارسنجی درخواست‌ها و مدیریت پاسخ‌ها درون پکیج پیاده‌سازی شده‌اند.
+    </p>
 
+    <h2>حالت‌های اجرا</h2>
+    <p>AuthKit دو حالت دارد و بسته به ساختار پروژه یکی از آن‌ها را انتخاب می‌کنید:</p>
 
-    <section style="margin-top: 100px;">
-        <h4 class="fw-bold mb-3">حالت‌های اجرا</h4>
-        <p class="text-secondary lh-lg">
-            AuthKit از دو حالت Web و API پشتیبانی می‌کند و می‌توانید متناسب با ساختار پروژه خود یکی از آن‌ها را انتخاب کنید. در هر دو حالت، <strong class="text-body">احراز هویت با Laravel Sanctum و بر پایه Session و
-                Cookie</strong> انجام می‌شود؛ تفاوت اصلی در نحوه ارائه رابط کاربری و پاسخ به درخواست‌ها است.
-        </p>
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>حالت</th>
+                    <th>مناسب برای</th>
+                    <th>خروجی</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>web</code></td>
+                    <td>پروژه‌هایی که رابط کاربری آن‌ها با Laravel و Blade ساخته شده است</td>
+                    <td>صفحات آماده احراز هویت و مدیریت حساب</td>
+                </tr>
+                <tr>
+                    <td><code>api</code></td>
+                    <td>پروژه‌هایی که Frontend آن‌ها با React، Vue و مشابه آن‌ها ساخته شده است</td>
+                    <td>Endpointهایی با پاسخ JSON، بدون صفحه آماده</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
 
-        <h6 class="fw-bold mt-4">Web</h6>
-        <p class="text-secondary lh-lg">
-            اگر رابط کاربری پروژه شما با Laravel و Blade توسعه داده شده است، در حالت Web می‌توانید از صفحات آماده AuthKit برای احراز هویت و مدیریت حساب کاربری استفاده کنید.
-        </p>
+    <div class="alert alert-secondary" role="alert">
+        در هر دو حالت، احراز هویت با Laravel Sanctum و بر پایه <strong>Session و Cookie</strong> انجام می‌شود. توکن‌های احراز هویت پشتیبانی نمی‌شوند.
+    </div>
 
-        <h6 class="fw-bold mt-4">API</h6>
-        <p class="text-secondary lh-lg">
-            اگر پروژه شما با فناوری‌هایی مانند React یا Vue توسعه داده شده است، AuthKit صفحات آماده ارائه نمی‌دهد و Endpointهای موردنیاز را در اختیار برنامه‌نویس قرار می‌دهد. درخواست‌ها به این Endpointها ارسال می‌شوند و
-            پاسخ‌ها در قالب JSON بازگردانده می‌شوند.
-        </p>
-        <p class="text-secondary lh-lg">
-            <strong class="text-body">توجه:</strong> احراز هویت در حالت API نیز بر پایه Session و Cookie انجام می‌شود و از توکن‌های احراز هویت پشتیبانی نمی‌کند.
-        </p>
-    </section>
+    <h2>قابلیت‌ها</h2>
+    <ul>
+        <li>ثبت‌نام و ورود</li>
+        <li>ورود و ثبت‌نام با حساب Google</li>
+        <li>تأیید آدرس ایمیل</li>
+        <li>فراموشی، بازیابی و تغییر رمز عبور</li>
+        <li>احراز هویت دومرحله‌ای</li>
+        <li>مدیریت نشست‌های فعال</li>
+        <li>ثبت فعالیت‌های امنیتی</li>
+        <li>ارسال ایمیل رویدادهای امنیتی</li>
+    </ul>
 
-
-    <section style="margin-top: 100px;">
-        <h4 class="fw-bold mb-3">قابلیت‌ها</h4>
-        <ul class="text-secondary lh-lg">
-            <li>ثبت‌نام، ورود</li>
-            <li>ورود و ثبت‌نام با حساب Google</li>
-            <li>تأیید آدرس ایمیل</li>
-            <li>فراموشی، بازیابی و تغییر رمز عبور</li>
-            <li>احراز هویت دومرحله‌ای</li>
-            <li>مدیریت نشست‌های فعال</li>
-            <li>ثبت فعالیت‌های امنیتی</li>
-            <li>ارسال ایمیل رویدادهای امنیتی</li>
-        </ul>
-    </section>
-
-    <section style="margin-top: 100px;">
-        <h4 class="fw-bold mb-3">پیش‌نیازها</h4>
-        <ul class="text-secondary lh-lg">
-            <li>PHP 8.2 یا بالاتر</li>
-            <li>لاراول 12 یا 13</li>
-            <li>Composer</li>
-        </ul>
-    </section>
-
-    <div class="border-top mt-5 pt-4 d-flex justify-content-end">
-        <a href="?page=installation" data-page="installation" class="btn py-2 px-4 small border">
-            نصب و راه‌اندازی
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m15 18-6-6 6-6" />
-            </svg>
-        </a>
+    <div class="mt-5 pt-4 border-top">
+        <nav class="pager row g-3" aria-label="صفحه‌های مستندات">
+            <div class="col-sm-6 offset-sm-6">
+                <a href="?page=installation" data-page="installation" class="text-sm-end">
+                    <div class="d-flex align-items-center justify-content-end gap-1">
+                        <small>بعدی</small>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m15 18-6-6 6-6"></path>
+                        </svg>
+                    </div>
+                    نصب و راه‌اندازی
+                </a>
+            </div>
+        </nav>
     </div>
 </div>

@@ -1,7 +1,34 @@
 // -------------------------------------
+// State
+// -------------------------------------
+let currentPage = null;
+const SCROLL_OFFSET = 88; // ارتفاع نوار بالایی + فاصله
+
+
+// -------------------------------------
+// Scroll To Hash
+// -------------------------------------
+function scrollToHash(smooth = true) {
+    if (!location.hash) {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        return;
+    }
+
+    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+
+    if (!target) return;
+
+    window.scrollTo({
+        top: target.getBoundingClientRect().top + window.scrollY - SCROLL_OFFSET,
+        behavior: smooth ? 'smooth' : 'instant'
+    });
+}
+
+
+// -------------------------------------
 // Load Page
 // -------------------------------------
-async function loadPage(page, updateHistory = true) {
+async function loadPage(page, updateHistory = true, hash = '') {
     const content = document.getElementById('page-content');
 
     try {
@@ -11,6 +38,7 @@ async function loadPage(page, updateHistory = true) {
 
         const html = await response.text();
         content.innerHTML = html;
+        currentPage = page;
 
         const title = content.querySelector('[data-title]')?.dataset.title || 'مستندات';
 
@@ -18,29 +46,14 @@ async function loadPage(page, updateHistory = true) {
         document.title = `${title} | Laravel AuthKit`;
 
         if (updateHistory) {
-            history.pushState({ page }, '', `?page=${page}`);
+            history.pushState({ page }, '', `?page=${page}${hash}`);
         }
 
         document.querySelectorAll('.sidebar .nav-link').forEach(link => {
             link.classList.toggle('active', link.dataset.page === page);
         });
 
-        if (location.hash) {
-            requestAnimationFrame(() => {
-                const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-
-                if (target) {
-                    const top = target.getBoundingClientRect().top + window.scrollY - 30;
-
-                    window.scrollTo({
-                        top,
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        } else {
-            window.scrollTo(0, 0);
-        }
+        requestAnimationFrame(() => scrollToHash(false));
 
     } catch {
         content.innerHTML = `
@@ -62,7 +75,11 @@ document.addEventListener('click', event => {
 
     event.preventDefault();
 
-    loadPage(link.dataset.page);
+    if (link.dataset.page === currentPage && !link.hash) {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+    } else {
+        loadPage(link.dataset.page, true, link.hash);
+    }
 
     closeSidebar();
 });
@@ -73,6 +90,12 @@ document.addEventListener('click', event => {
 // -------------------------------------
 window.addEventListener('popstate', () => {
     const page = new URLSearchParams(location.search).get('page') || 'introduction';
+
+    // جابه‌جایی بین بخش‌های همان صفحه (لینک‌های #) نیازی به بارگذاری مجدد ندارد
+    if (page === currentPage) {
+        scrollToHash();
+        return;
+    }
 
     loadPage(page, false);
 });
@@ -109,7 +132,11 @@ function initTheme() {
     const moonIcon = document.getElementById('moonIcon');
     const sunIcon = document.getElementById('sunIcon');
 
-    const savedTheme = localStorage.getItem('authkit-docs-theme') || 'light';
+    let savedTheme = 'light';
+
+    try {
+        savedTheme = localStorage.getItem('authkit-docs-theme') || 'light';
+    } catch { }
 
     function setTheme(theme) {
         html.setAttribute('data-bs-theme', theme);
@@ -117,7 +144,9 @@ function initTheme() {
         moonIcon?.classList.toggle('d-none', theme === 'dark');
         sunIcon?.classList.toggle('d-none', theme === 'light');
 
-        localStorage.setItem('authkit-docs-theme', theme);
+        try {
+            localStorage.setItem('authkit-docs-theme', theme);
+        } catch { }
     }
 
     themeToggle?.addEventListener('click', () => {

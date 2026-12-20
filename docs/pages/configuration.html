@@ -1,47 +1,49 @@
 <div data-title="پیکربندی">
-    <div class="border-bottom pb-4 mb-5">
-        <h1 class="fw-bold">پیکربندی</h1>
+    <div class="page-header pb-4 mb-5 border-bottom">
+        <h1>پیکربندی</h1>
+        <p class="fs-6 text-secondary mb-0">تمام تنظیمات AuthKit در <code>config/authkit.php</code> قرار دارند.</p>
     </div>
 
-    <section>
-        <h4 class="fw-bold mb-3">فایل تنظیمات</h4>
-        <p class="text-secondary lh-lg">
-            تنظیمات AuthKit در فایل زیر قرار دارند:
-        </p>
-        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>config/authkit.php</code></pre>
-        <p class="text-secondary lh-lg">
-            اگر هنوز این فایل را در پروژه خود ندارید، ابتدا آن را منتشر کنید:
-        </p>
-        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>php artisan vendor:publish --tag=authkit-config</code></pre>
-    </section>
+    <p>
+        تنظیمات AuthKit در فایل <code>config/authkit.php</code> قرار دارند. اگر این فایل هنوز در پروژه شما وجود ندارد، ابتدا آن را منتشر کنید:
+    </p>
+    <pre><code>php artisan vendor:publish --tag=authkit-config</code></pre>
 
-    <section style="margin-top: 100px;">
-        <h4 class="fw-bold mb-3">حالت اجرا</h4>
-        <p class="text-secondary lh-lg">
-            با استفاده از گزینه <code>app_mode</code> می‌توانید حالت اجرای AuthKit را مشخص کنید:
-        </p>
-        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>'app_mode' => 'web',</code></pre>
-        <ul class="text-secondary lh-lg">
-            <li><code>web</code>: فعال‌سازی Routeهای مربوط به احراز هویت وب.</li>
-            <li><code>api</code>: فعال‌سازی Routeهای مربوط به API.</li>
-            <li><code>null</code>: غیرفعال‌کردن Routeهای AuthKit.</li>
-        </ul>
-        <p class="text-secondary lh-lg">
-            با تغییر این گزینه، می‌توانید مشخص کنید کدام بخش از Routeهای پکیج در پروژه بارگذاری شود.
-        </p>
-    </section>
+    <h2 id="app-mode">حالت اجرا</h2>
+    <p>گزینه <code>app_mode</code> مشخص می‌کند کدام Routeهای پکیج بارگذاری شوند:</p>
+    <pre><code>'app_mode' => 'web',</code></pre>
+
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>مقدار</th>
+                    <th>توضیحات</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>web</code></td>
+                    <td>فعال‌سازی Routeهای احراز هویت وب</td>
+                </tr>
+                <tr>
+                    <td><code>api</code></td>
+                    <td>فعال‌سازی Routeهای API</td>
+                </tr>
+                <tr>
+                    <td><code>null</code></td>
+                    <td>غیرفعال‌کردن Routeهای AuthKit</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
 
 
-
-
-    <section style="margin-top: 100px;">
-        <h4 class="fw-bold mb-3">تنظیمات فونت</h4>
-        <p class="text-secondary lh-lg">
-            AuthKit از فونت دلخواه پروژه برای نمایش صفحات در حالت Web و قالب ایمیل‌ها در هر دو حالت Web و API استفاده می‌کند. برای تنظیم فونت، خانواده فونت، فونت‌های جایگزین و مسیر فایل‌های فونت با وزن‌های مختلف را در
-            بخش <code>font</code> مشخص کنید:
-        </p>
-
-        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>'font' => [
+    <h2 id="font">فونت</h2>
+    <p>
+        AuthKit از فونت پروژه برای صفحات حالت Web و قالب ایمیل‌ها (در هر دو حالت) استفاده می‌کند. خانواده فونت، فونت‌های جایگزین و مسیر فایل‌ها به تفکیک وزن را در بخش <code>font</code> مشخص کنید:
+    </p>
+    <pre><code>'font' => [
     'family' => 'ExampleFont',
     'fallback' => 'Tahoma, Arial, sans-serif',
     'weights' => [
@@ -50,100 +52,14 @@
         700 => 'fonts/example-font/ExampleFont-Bold.woff2',
     ],
 ],</code></pre>
-
-        <p class="text-secondary lh-lg">
-            فایل‌های فونت باید در مسیرهای مشخص‌شده داخل پوشه <code>public</code> پروژه قرار داشته باشند. مسیرها باید نسبت به پوشه <code>public</code> نوشته شوند؛ بنابراین نیازی به قرار دادن <code>public/</code> در ابتدای
-            مسیر نیست.
-        </p>
-    </section>
+    <p>فایل‌های فونت باید داخل پوشه <code>public</code> پروژه باشند. مسیرها نسبت به همین پوشه نوشته می‌شوند و <code>public/</code> در ابتدای آن‌ها نمی‌آید.</p>
 
 
 
 
-
-    <section style="margin-top: 100px;">
-        <h4 class="fw-bold mb-3">تنظیم مسیرهای انتقال (Redirects)</h4>
-
-        <p class="text-secondary lh-lg">
-            در بخش <code>redirects</code> می‌توانید مقصد انتقال کاربران را در فرایندهای مختلف احراز هویت مشخص کنید. این مسیرها بسته به حالت انتخاب‌شده در تنظیمات AuthKit، در بخش <code>web</code> یا <code>api</code> تعریف
-            می‌شوند.
-        </p>
-
-        <h6 class="fw-bold mt-4">حالت Web</h6>
-
-        <p class="text-secondary lh-lg">
-            در حالت <code>web</code>، مسیر صفحات موردنظر را در بخش <code>redirects.web</code> فایل <code>config/authkit.php</code> مشخص کنید. این مقادیر باید به‌صورت مسیر نسبی و با علامت <code>/</code> در ابتدای مسیر
-            نوشته شوند.
-        </p>
-
-        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>'web' => [
-    'login' => '/dashboard',
-    'logout' => '/login',
-    'two_factor_challenge' => '/2fa/challenge',
-    'email_verification' => '/dashboard',
-],</code></pre>
-
-        <ul class="text-secondary lh-lg">
-            <li><code>login</code>: مسیر انتقال کاربر پس از ورود موفق.</li>
-            <li><code>logout</code>: مسیر انتقال کاربر پس از خروج از حساب.</li>
-            <li><code>two_factor_challenge</code>: مسیر صفحه تأیید دومرحله‌ای.</li>
-            <li><code>email_verification</code>: مسیر انتقال کاربر پس از تأیید موفق ایمیل یا در صورت تأیید بودن ایمیل از قبل.</li>
-        </ul>
-
-        <h6 class="fw-bold mt-4">حالت API</h6>
-
-        <p class="text-secondary lh-lg">
-            در حالت <code>api</code>، از آنجا که رابط کاربری پروژه به‌صورت مستقل و با فریم‌ورک‌هایی مانند React یا Vue پیاده‌سازی شده است، باید آدرس کامل صفحات Frontend را در بخش <code>redirects.api</code> مشخص کنید.
-        </p>
-
-        <p class="text-secondary lh-lg">
-            این آدرس‌ها برای انتقال کاربر از Backend به صفحات مشخص‌شده در Frontend استفاده می‌شوند. بنابراین باید آدرس کامل صفحه، شامل پروتکل و دامنه، وارد شود؛ برای مثال:
-            <code>https://example.com</code>.
-        </p>
-
-        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>'api' => [
-    'oauth_success' => '',
-    'oauth_failure' => '',
-    'two_factor_challenge' => '',
-    'password_reset' => '',
-    'email_verification' => '',
-],</code></pre>
-
-        <ul class="text-secondary lh-lg">
-            <li>
-                <code>oauth_success</code>: آدرس صفحه‌ای که کاربر پس از ورود موفق با حساب Google به آن منتقل می‌شود.
-            </li>
-            <li>
-                <code>oauth_failure</code>: آدرس صفحه‌ای که کاربر در صورت ناموفق بودن ورود با حساب Google به آن منتقل می‌شود. اطلاعات خطا نیز به‌صورت پارامتر <code>error</code> به آدرس اضافه می‌شود.
-            </li>
-            <li>
-                <code>two_factor_challenge</code>: آدرس صفحه تأیید دومرحله‌ای که کاربر هنگام نیاز به تکمیل فرایند احراز هویت دومرحله‌ای، از طریق ورود با Google به آن منتقل می‌شود.
-            </li>
-            <li>
-                <code>password_reset</code>: آدرس صفحه بازیابی رمز عبور در Frontend. مسیر توکن و ایمیل کاربر به‌صورت خودکار به این آدرس اضافه می‌شوند تا کاربر بتواند رمز عبور خود را تغییر دهد.
-            </li>
-            <li>
-                <code>email_verification</code>: آدرس صفحه‌ای که کاربر پس از تأیید ایمیل به آن منتقل می‌شود. وضعیت تأیید نیز به‌صورت پارامتر <code>status</code> به آدرس اضافه می‌شود.
-            </li>
-        </ul>
-
-        <p class="text-secondary lh-lg">
-            برای مثال، اگر آدرس صفحه بازیابی رمز عبور در Frontend برابر با <code>https://example.com/reset-password</code> باشد، AuthKit اطلاعات مربوط به توکن و ایمیل را به‌صورت خودکار به آن اضافه می‌کند.
-        </p>
-
-        <p class="text-secondary lh-lg">
-            توجه داشته باشید که مقادیر این بخش باید آدرس کامل صفحات Frontend باشند، نه آدرس Endpointهای API. همچنین این آدرس‌ها فقط برای فرایندهایی استفاده می‌شوند که نیاز به انتقال مرورگر کاربر به Frontend دارند؛
-            پاسخ‌های JSON مربوط به ورود و ثبت‌نام معمولی از این تنظیمات استفاده نمی‌کنند.
-        </p>
-    </section>
-
-
-    <section style="margin-top: 100px;">
-        <h4 class="fw-bold mb-3">مدیریت قابلیت‌ها</h4>
-        <p class="text-secondary lh-lg">
-            در بخش <code>features</code> می‌توانید هر یک از قابلیت‌های اختیاری AuthKit را متناسب با نیاز پروژه فعال یا غیرفعال کنید:
-        </p>
-        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>'features' => [
+    <h2 id="features">قابلیت‌ها</h2>
+    <p>در بخش <code>features</code> هر قابلیت را با <code>true</code> فعال یا با <code>false</code> غیرفعال کنید:</p>
+    <pre><code>'features' => [
     'registration' => true,
     'google_login' => true,
     'two_factor_authentication' => true,
@@ -152,38 +68,190 @@
     'security_activities' => true,
     'password_reset' => true,
 ],</code></pre>
-        <p class="text-secondary lh-lg">
-            برای فعال‌بودن هر قابلیت مقدار <code>true</code> و برای غیرفعال‌کردن آن مقدار <code>false</code> را قرار دهید.
-        </p>
-    </section>
+
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>گزینه</th>
+                    <th>توضیحات</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>registration</code></td>
+                    <td>ثبت‌نام کاربران با فرم ثبت‌نام</td>
+                </tr>
+                <tr>
+                    <td><code>google_login</code></td>
+                    <td>ورود و ثبت‌نام با حساب Google</td>
+                </tr>
+                <tr>
+                    <td><code>two_factor_authentication</code></td>
+                    <td>احراز هویت دومرحله‌ای</td>
+                </tr>
+                <tr>
+                    <td><code>update_profile_information</code></td>
+                    <td>مشاهده و ویرایش اطلاعات پروفایل</td>
+                </tr>
+                <tr>
+                    <td><code>change_password</code></td>
+                    <td>تغییر رمز عبور حساب</td>
+                </tr>
+                <tr>
+                    <td><code>security_activities</code></td>
+                    <td>ثبت و مشاهده فعالیت‌های امنیتی حساب</td>
+                </tr>
+                <tr>
+                    <td><code>password_reset</code></td>
+                    <td>بازیابی رمز عبور با لینک ارسال‌شده به ایمیل</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="alert alert-warning" role="alert">
+        <div class="fw-bold mb-1">غیرفعال‌کردن احراز هویت دومرحله‌ای</div>
+        اگر <code>two_factor_authentication</code> غیرفعال شود، مسیرهای تأیید دومرحله‌ای ثبت نمی‌شوند و کاربرانی که این قابلیت را برای حساب خود فعال کرده‌اند ممکن است دیگر نتوانند وارد شوند. پیش از غیرفعال‌کردن، احراز
+        هویت دومرحله‌ای حساب‌های فعال را غیرفعال کنید.
+    </div>
 
 
-    <section style="margin-top: 100px;">
-        <h4 class="fw-bold mb-3">تنظیمات احراز هویت دومرحله‌ای</h4>
-        <p class="text-secondary lh-lg">
-            در بخش <code>two_factor</code> می‌توانید تنظیمات مربوط به احراز هویت دومرحله‌ای را مطابق نیاز پروژه خود تغییر دهید:
-        </p>
-        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>'two_factor' => [
+    <h2 id="redirects">مسیرهای انتقال (Redirects)</h2>
+    <p>بخش <code>redirects</code> مقصد انتقال کاربر را در فرایندهای احراز هویت مشخص می‌کند. مقادیر بسته به حالت اجرا، در <code>web</code> یا <code>api</code> تعریف می‌شوند.</p>
+
+    <h3>حالت Web</h3>
+    <p>مقادیر <code>redirects.web</code> مسیر نسبی‌اند و باید با <code>/</code> شروع شوند:</p>
+    <pre><code>'web' => [
+    'login' => '/dashboard',
+    'logout' => '/login',
+    'two_factor_challenge' => '/2fa/challenge',
+    'email_verification' => '/dashboard',
+],</code></pre>
+
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>گزینه</th>
+                    <th>توضیحات</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>login</code></td>
+                    <td>مقصد کاربر پس از ورود موفق</td>
+                </tr>
+                <tr>
+                    <td><code>logout</code></td>
+                    <td>مقصد کاربر پس از خروج از حساب</td>
+                </tr>
+                <tr>
+                    <td><code>two_factor_challenge</code></td>
+                    <td>مسیر صفحه تأیید دومرحله‌ای</td>
+                </tr>
+                <tr>
+                    <td><code>email_verification</code></td>
+                    <td>مقصد کاربر پس از تأیید موفق ایمیل، یا اگر ایمیل از قبل تأیید شده باشد</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3>حالت API</h3>
+    <p>
+        در <code>redirects.api</code> باید آدرس کامل صفحات Frontend، شامل پروتکل و دامنه، وارد شود؛ برای مثال <code>https://example.com/login</code>. این مقادیر آدرس صفحه‌های Frontend هستند، نه آدرس Endpointهای API.
+    </p>
+    <pre><code>'api' => [
+    'oauth_success' => '',
+    'oauth_failure' => '',
+    'two_factor_challenge' => '',
+    'password_reset' => '',
+    'email_verification' => '',
+],</code></pre>
+
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>گزینه</th>
+                    <th>توضیحات</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>oauth_success</code></td>
+                    <td>مقصد کاربر پس از ورود موفق با Google</td>
+                </tr>
+                <tr>
+                    <td><code>oauth_failure</code></td>
+                    <td>مقصد کاربر در صورت ناموفق بودن ورود با Google؛ اطلاعات خطا به‌صورت پارامتر <code>error</code> به آدرس اضافه می‌شود</td>
+                </tr>
+                <tr>
+                    <td><code>two_factor_challenge</code></td>
+                    <td>صفحه تأیید دومرحله‌ای؛ کاربری که با Google وارد می‌شود و نیاز به تأیید دومرحله‌ای دارد به این آدرس منتقل می‌شود</td>
+                </tr>
+                <tr>
+                    <td><code>password_reset</code></td>
+                    <td>صفحه بازیابی رمز عبور؛ توکن و ایمیل کاربر به‌صورت خودکار به آدرس اضافه می‌شوند</td>
+                </tr>
+                <tr>
+                    <td><code>email_verification</code></td>
+                    <td>مقصد کاربر پس از تأیید ایمیل؛ وضعیت تأیید به‌صورت پارامتر <code>status</code> به آدرس اضافه می‌شود</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="alert alert-secondary" role="alert">
+        این آدرس‌ها فقط در فرایندهایی استفاده می‌شوند که مرورگر کاربر باید از Backend به Frontend منتقل شود. پاسخ‌های JSON ورود و ثبت‌نام معمولی از آن‌ها استفاده نمی‌کنند.
+    </div>
+
+
+    <h2 id="two-factor">احراز هویت دومرحله‌ای</h2>
+    <pre><code>'two_factor' => [
     'challenge_expire_minutes' => 10,
     'setup_expire_minutes' => 10,
     'recovery_code_length' => 12,
     'recovery_codes_count' => 6,
 ],</code></pre>
-        <ul class="text-secondary lh-lg">
-            <li><code>challenge_expire_minutes</code>: مدت اعتبار مرحله تأیید دومرحله‌ای.</li>
-            <li><code>setup_expire_minutes</code>: مدت اعتبار فرایند فعال‌سازی.</li>
-            <li><code>recovery_code_length</code>: طول هر کد بازیابی.</li>
-            <li><code>recovery_codes_count</code>: تعداد کدهای بازیابی.</li>
-        </ul>
-    </section>
+
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>گزینه</th>
+                    <th>توضیحات</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>challenge_expire_minutes</code></td>
+                    <td>مدت اعتبار مرحله تأیید دومرحله‌ای (دقیقه)</td>
+                </tr>
+                <tr>
+                    <td><code>setup_expire_minutes</code></td>
+                    <td>مدت اعتبار فرایند فعال‌سازی (دقیقه)</td>
+                </tr>
+                <tr>
+                    <td><code>recovery_code_length</code></td>
+                    <td>طول هر کد بازیابی</td>
+                </tr>
+                <tr>
+                    <td><code>recovery_codes_count</code></td>
+                    <td>تعداد کدهای بازیابی</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
 
 
-    <section style="margin-top: 100px;">
-        <h4 class="fw-bold mb-3">محدودسازی درخواست‌ها (Rate Limiting)</h4>
-        <p class="text-secondary lh-lg">
-            در بخش <code>rate_limits</code> می‌توانید تعداد درخواست‌های مجاز و مدت زمان محدودیت را برای بخش‌های مختلف AuthKit مشخص کنید. محدودیت‌ها بر اساس IP، ایمیل یا کاربر اعمال می‌شوند:
-        </p>
-        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>'rate_limits' => [
+    <h2 id="rate-limits">محدودسازی درخواست‌ها</h2>
+    <p>
+        در بخش <code>rate_limits</code> برای هر بخش از AuthKit تعداد درخواست مجاز (<code>max_attempts</code>) و مدت محدودیت (<code>decay_minutes</code>، بر حسب دقیقه) را مشخص می‌کنید. محدودیت‌ها بر اساس IP، ایمیل یا
+        کاربر اعمال می‌شوند.
+    </p>
+    <pre><code>'rate_limits' => [
     'authkit_pages' => [
         'ip' => ['max_attempts' => 120, 'decay_minutes' => 30],
     ],
@@ -200,90 +268,76 @@
 
     // سایر محدودیت‌ها ...
 ],</code></pre>
-        <p class="text-secondary lh-lg">
-            مقدار <code>max_attempts</code> تعداد درخواست‌های مجاز و <code>decay_minutes</code> مدت زمان محدودیت را بر حسب دقیقه مشخص می‌کند. می‌توانید مقادیر هر بخش را متناسب با نیاز پروژه خود تغییر دهید.
-        </p>
-    </section>
 
 
+    <h2 id="customization">سفارشی‌سازی</h2>
+    <p>
+        فایل‌های View و Assetهای AuthKit به‌صورت پیش‌فرض از داخل پکیج بارگذاری می‌شوند و برای استفاده معمول نیازی به انتشار آن‌ها نیست. اگر قصد شخصی‌سازی صفحات، ظاهر یا عملکرد AuthKit را دارید، می‌توانید فایل‌های
+        موردنیاز را در پروژه خود منتشر کرده و تغییر دهید.
+    </p>
 
-    <section style="margin-top: 100px;">
-        <h4 class="fw-bold mb-3">تنظیمات صف (Queue)</h4>
+    <h6 class="mt-5">انتشار Viewها</h6>
 
-        <p class="text-secondary lh-lg">
-            AuthKit برای پردازش ایمیل‌ها و اعلان‌های امنیتی از سیستم صف (Queue) لاراول استفاده می‌کند. نوع اتصال صف از طریق متغیر <code>QUEUE_CONNECTION</code> در فایل <code>.env</code> مشخص می‌شود:
-        </p>
+    <p>
+        برای ویرایش ساختار و محتوای صفحات AuthKit، می‌توانید فایل‌های Blade را منتشر کنید. این فایل‌ها در مسیر <code>resources/views/vendor/authkit</code> قرار می‌گیرند و Laravel پس از انتشار، از آن‌ها به‌جای Viewهای
+        پیش‌فرض پکیج استفاده می‌کند.
+    </p>
 
-        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>QUEUE_CONNECTION=database</code></pre>
-
-        <p class="text-secondary lh-lg">
-            لاراول از اتصال‌های مختلفی مانند <code>database</code>، <code>redis</code> و <code>sync</code> پشتیبانی می‌کند. تنظیمات هر اتصال در فایل <code>config/queue.php</code> قرار دارد و می‌توانید آن‌ها را متناسب با
-            زیرساخت پروژه خود تغییر دهید.
-        </p>
-
-        <p class="text-secondary lh-lg">
-            برای پردازش کارهای صف، باید یک Queue Worker فعال باشد. جزئیات ایجاد جدول صف و اجرای Worker در بخش <a href="?page=installation" data-page="installation">نصب و راه‌اندازی</a> توضیح داده شده است.
-        </p>
-    </section>
+    <pre><code>php artisan vendor:publish --tag=authkit-views</code></pre>
 
 
+    <h6 class="mt-5">انتشار Assetها (CSS و JavaScript)</h6>
 
-    <section style="margin-top: 100px;">
-        <h4 class="fw-bold mb-3">سفارشی‌سازی فایل‌ها</h4>
-        <p class="text-secondary lh-lg">
-            فایل‌های View و Assetهای AuthKit به‌صورت پیش‌فرض از داخل پکیج بارگذاری می‌شوند و برای استفاده معمول نیازی به انتشار آن‌ها نیست. اما اگر قصد دارید صفحات، ظاهر یا عملکرد AuthKit را تغییر دهید، می‌توانید
-            فایل‌های موردنیاز را در پروژه خود منتشر کرده و شخصی‌سازی کنید.
-        </p>
+    <p>
+        برای شخصی‌سازی استایل‌ها و عملکرد بخش‌های تعاملی AuthKit، ابتدا فایل‌های CSS و JavaScript را منتشر کنید. سورس این فایل‌ها در مسیر <code>resources/vendor/authkit</code> قرار می‌گیرد.
+    </p>
 
-        <h6 class="fw-bold mt-4">انتشار Viewها</h6>
-        <p class="text-secondary lh-lg">
-            برای دریافت فایل‌های Blade و امکان ویرایش ساختار و محتوای صفحات AuthKit، دستور زیر را اجرا کنید. فایل‌ها در مسیر <code>resources/views/vendor/authkit</code> قرار می‌گیرند و Laravel از نسخه منتشرشده به‌جای
-            Viewهای داخل پکیج استفاده می‌کند.
-        </p>
-        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>php artisan vendor:publish --tag=authkit-views</code></pre>
+    <pre><code>php artisan vendor:publish --tag=authkit-assets</code></pre>
 
-        <h6 class="fw-bold mt-4">انتشار Assetها</h6>
-        <p class="text-secondary lh-lg">
-            برای شخصی‌سازی فایل‌های CSS و JavaScript، ابتدا آن‌ها را با دستور زیر منتشر کنید. فایل‌های قابل ویرایش در مسیر <code>resources/vendor/authkit</code> قرار می‌گیرند.
-        </p>
-        <p class="text-secondary lh-lg">
-            <strong>نکته:</strong> برای شخصی‌سازی و کامپایل فایل‌های JavaScript، باید Axios در پروژه مصرف‌کننده نصب شده باشد؛ زیرا AuthKit در سورس JavaScript خود از این پکیج استفاده می‌کند و Vite هنگام Build به آن نیاز
-            دارد.
-        </p>
-        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>php artisan vendor:publish --tag=authkit-assets</code></pre>
+    <div class="alert alert-secondary" role="alert">
+        سورس JavaScript پکیج از Axios استفاده می‌کند؛ بنابراین برای کامپایل فایل‌ها با Vite، باید Axios در پروژه نصب شده باشد:
 
-        <p class="text-secondary lh-lg">
-            پس از انتشار، فایل‌های موردنظر خود را ویرایش کنید. برای اعمال تغییرات، سورس فایل‌ها باید با Vite کامپایل شوند.
-        </p>
+        <pre class="mt-2 mb-0"><code>npm install axios</code></pre>
+    </div>
 
-        <p class="text-secondary lh-lg">
-            <strong>حالت Build:</strong> برای کامپایل فایل‌ها و تولید نسخه نهایی مناسب محیط اجرا، دستور زیر را اجرا کنید:
-        </p>
-        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>npx vite build --config vendor/aliqsm/laravel-authkit/vite.config.js</code></pre>
+    <p class="mt-5">
+        پس از اعمال تغییرات، باید فایل‌های سورس را با Vite کامپایل کنید تا نسخه نهایی آن‌ها تولید شود.
+        فایل‌های کامپایل‌شده در مسیر <code>public/vendor/authkit/build</code> قرار می‌گیرند. پس از آن، AuthKit به‌جای فایل‌های Build پیش‌فرض پکیج، از نسخه تولیدشده در پروژه شما استفاده می‌کند.
+    </p>
 
-        <p class="text-secondary lh-lg">
-            <strong>حالت توسعه (Dev):</strong> هنگام ویرایش فایل‌ها، برای اجرای سرور Vite و مشاهده تغییرات به‌صورت زنده، از دستور زیر استفاده کنید:
-        </p>
-        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>npx vite --config vendor/aliqsm/laravel-authkit/vite.config.js</code></pre>
+    <p><strong>حالت Build:</strong> برای کامپایل فایل‌ها و تولید خروجی مناسب محیط اجرا:</p>
 
-        <p class="text-secondary lh-lg">
-            فایل‌های کامپایل‌شده در مسیر <code>public/vendor/authkit/build</code> قرار می‌گیرند. در نتیجه، AuthKit به‌جای فایل‌های Build پیش‌فرض پکیج، از نسخه شخصی‌سازی‌شده پروژه شما استفاده می‌کند.
-        </p>
-    </section>
+    <pre><code>npx vite build --config vendor/aliqsm/laravel-authkit/vite.config.js</code></pre>
+
+    <p><strong>حالت توسعه (Dev):</strong> برای اجرای سرور Vite و مشاهده تغییرات به‌صورت زنده هنگام توسعه:</p>
+
+    <pre><code>npx vite --config vendor/aliqsm/laravel-authkit/vite.config.js</code></pre>
 
 
-    <div class="border-top mt-5 pt-4 d-flex justify-content-between">
-        <a href="?page=installation" data-page="installation" class="btn py-2 px-4 small border">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m9 18 6-6-6-6" />
-            </svg>
-            نصب و راه‌اندازی
-        </a>
-        <a href="?page=authentication" data-page="authentication" class="btn py-2 px-4 small border">
-            احراز هویت
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m15 18-6-6 6-6" />
-            </svg>
-        </a>
+    <div class="mt-5 pt-4 border-top">
+        <nav class="pager row g-3" aria-label="صفحه‌های مستندات">
+            <div class="col-sm-6">
+                <a href="?page=installation" data-page="installation">
+                    <div class="d-flex align-items-center justify-content-start gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m9 18 6-6-6-6"></path>
+                        </svg>
+                        <small>قبلی</small>
+                    </div>
+                    نصب و راه‌اندازی
+                </a>
+            </div>
+            <div class="col-sm-6">
+                <a href="?page=authentication" data-page="authentication" class="text-sm-end">
+                    <div class="d-flex align-items-center justify-content-end gap-1">
+                        <small>بعدی</small>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m15 18-6-6 6-6"></path>
+                        </svg>
+                    </div>
+                    احراز هویت
+                </a>
+            </div>
+        </nav>
     </div>
 </div>

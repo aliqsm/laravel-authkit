@@ -1,131 +1,92 @@
 <div data-title="نصب و راه‌اندازی">
-    <div class="border-bottom pb-4 mb-5">
-        <h1 class="fw-bold">نصب و راه‌اندازی</h1>
+    <div class="page-header pb-4 mb-5 border-bottom">
+        <h1>نصب و راه‌اندازی</h1>
+        <p class="fs-6 text-secondary mb-0">نصب پکیج، انتشار فایل‌های موردنیاز و آماده‌سازی جدول‌ها و صف.</p>
     </div>
 
-    <section>
-        <h4 class="fw-bold mb-3">پیش‌نیازها</h4>
-        <p class="text-secondary lh-lg">
-            پیش از نصب، مطمئن شوید محیط توسعه شما شرایط زیر را دارد:
-        </p>
-        <ul class="text-secondary lh-lg">
-            <li>PHP 8.2 یا بالاتر</li>
-            <li>Laravel 12 یا 13</li>
-            <li>Composer</li>
-        </ul>
-    </section>
+    <h2>پیش‌نیازها</h2>
+    <ul>
+        <li>PHP 8.2 یا بالاتر</li>
+        <li>Laravel 12 یا 13</li>
+        <li>Composer</li>
+    </ul>
 
-    <section style="margin-top: 100px;">
-        <h4 class="fw-bold mb-3">۱. نصب پکیج</h4>
-        <p class="text-secondary lh-lg">
-            برای نصب AuthKit، دستور زیر را در ترمینال و در مسیر پروژه Laravel خود اجرا کنید:
-        </p>
-        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>composer require aliqsm/laravel-authkit</code></pre>
-        <p class="text-secondary lh-lg">
-            پس از نصب، سرویس‌پرووایدر پکیج به‌صورت خودکار توسط Laravel شناسایی می‌شود.
-        </p>
-    </section>
+    <h2>۱. نصب پکیج</h2>
+    <p>در مسیر پروژه Laravel اجرا کنید. سرویس‌پرووایدر پکیج به‌صورت خودکار شناسایی می‌شود.</p>
+    <pre><code>composer require aliqsm/laravel-authkit</code></pre>
 
-    <section style="margin-top: 100px;">
-        <h4 class="fw-bold mb-3">۲. انتشار فایل تنظیمات</h4>
-        <p class="text-secondary lh-lg">
-            برای انتشار فایل تنظیمات AuthKit در پروژه خود، دستور زیر را اجرا کنید:
-        </p>
-        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>php artisan vendor:publish --tag=authkit-config</code></pre>
-        <p class="text-secondary lh-lg">
-            فایل تنظیمات در مسیر <code>config/authkit.php</code> ایجاد می‌شود.
-        </p>
-    </section>
+    <h2>۲. انتشار فایل تنظیمات</h2>
+    <pre><code>php artisan vendor:publish --tag=authkit-config</code></pre>
+    <p>فایل تنظیمات در <code>config/authkit.php</code> ایجاد می‌شود.</p>
 
-    <section style="margin-top: 100px;">
-        <h4 class="fw-bold mb-3">۳. اتصال مدل User</h4>
-        <p class="text-secondary lh-lg">
-            برای استفاده از قابلیت‌های AuthKit، کافی است Trait پکیج را به مدل User پروژه خود اضافه کنید:
-        </p>
-        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>use Aliqsm\LaravelAuthkit\Traits\HasAuthKit;
+    <h2>۳. اتصال مدل User</h2>
+    <p>Trait پکیج را به مدل User پروژه اضافه کنید. این Trait متدها و ویژگی‌های موردنیاز AuthKit را به مدل می‌افزاید.</p>
+    <pre><code>use Aliqsm\LaravelAuthkit\Traits\HasAuthKit;
 
 class User extends Authenticatable
 {
     use HasAuthKit;
 }</code></pre>
-        <p class="text-secondary lh-lg">
-            این Trait متدها و ویژگی‌های موردنیاز برای عملکرد صحیح AuthKit را به مدل کاربر پروژه اضافه می‌کند.
-        </p>
-    </section>
 
+    <h2>۴. انتشار فایل‌های Build</h2>
+<p>
+    این مرحله برای استفاده از صفحات آماده AuthKit در حالت <code>web</code> ضروری است و فایل‌های Build پکیج را برای نمایش صحیح استایل‌ها و عملکرد بخش‌های تعاملی این صفحات در پروژه شما منتشر می‌کند. در حالت <code>api</code> نیازی به انجام این مرحله نیست.
+</p>
+    <pre><code>php artisan vendor:publish --tag=authkit-build</code></pre>
+    <p>
+        این فایل‌ها نسخه نهایی و کامپایل‌شده CSS و JavaScript هستند، نه سورس قابل ویرایش. برای ویرایش سورس به
+        <a href="?page=configuration#customization" data-page="configuration">سفارشی‌سازی</a> مراجعه کنید.
+    </p>
 
-    <section style="margin-top: 100px;">
-        <h4 class="fw-bold mb-3">۴. انتشار فایل‌های Build</h4>
-        <p class="text-secondary lh-lg">
-            از آنجا که AuthKit دارای صفحات آماده با رابط کاربری اختصاصی است، برای نمایش صحیح استایل‌ها و عملکرد بخش‌های تعاملی این صفحات در حالت <code>web</code>، باید فایل‌های Build پکیج را در پروژه خود منتشر کنید:
-        </p>
-        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>php artisan vendor:publish --tag=authkit-build</code></pre>
-        <p class="text-secondary lh-lg">
-            توجه داشته باشید که این فایل‌ها نسخه نهایی و کامپایل‌شده CSS و JavaScript هستند و با فایل‌های خام و قابل ویرایش پکیج تفاوت دارند. در حالت <code>api</code> نیازی به اجرای این دستور نیست.
-        </p>
-    </section>
+    <h2>۵. اجرای Migrationها</h2>
+    <p>AuthKit اعلان‌های کاربران را در جدول <code>notifications</code> لاراول ذخیره می‌کند. اگر این جدول را ندارید، ابتدا migration آن را بسازید:</p>
+    <pre><code>php artisan make:notifications-table</code></pre>
+    <p>سپس migrationها را اجرا کنید:</p>
+    <pre><code>php artisan migrate</code></pre>
 
-
-
-    <section style="margin-top: 100px;">
-        <h4 class="fw-bold mb-3">۵. اجرای Migrationها</h4>
-        <p class="text-secondary lh-lg">
-            AuthKit برای ذخیره اعلان‌های کاربران از جدول <code>notifications</code> لاراول استفاده می‌کند. اگر جدول <code>notifications</code> از قبل در پروژه شما وجود دارد، کافی است دستور زیر را اجرا کنید:
-        </p>
-        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>php artisan migrate</code></pre>
-        <p class="text-secondary lh-lg">
-            در غیر این صورت:
-        </p>
-        <pre class="bg-body-secondary text-body rounded-3 p-3"><code>php artisan make:notifications-table
+    <h2>۶. تنظیم صف (Queue)</h2>
+    <p>
+        ایمیل‌ها و اعلان‌های امنیتی از طریق صف لاراول ارسال می‌شوند؛ بنابراین باید اتصال صف تنظیم شده و یک Queue Worker فعال باشد.
+    </p>
+    <p>برای مثال، اتصال <code>database</code> را در فایل <code>.env</code> تنظیم کنید:</p>
+    <pre><code>QUEUE_CONNECTION=database</code></pre>
+    <p>با این اتصال، ابتدا جدول صف را بسازید:</p>
+    <pre><code>php artisan make:queue-table
 php artisan migrate</code></pre>
-    </section>
+    <p>سپس Worker را در یک ترمینال فعال اجرا کنید:</p>
+    <pre><code>php artisan queue:work</code></pre>
 
-
-<section style="margin-top: 100px;">
-    <h4 class="fw-bold mb-3">۶. تنظیم و اجرای صف (Queue)</h4>
-
-    <p class="text-secondary lh-lg">
-        AuthKit برای ارسال ایمیل‌ها و اعلان‌های امنیتی از سیستم صف (Queue) لاراول استفاده می‌کند. برای پردازش این عملیات، باید اتصال صف را در فایل <code>.env</code> تنظیم کرده و یک Queue Worker فعال داشته باشید.
-    </p>
-
-    <p class="text-secondary lh-lg">
-        برای مثال، می‌توانید از اتصال پایگاه داده استفاده کنید:
-    </p>
-
-    <pre class="bg-body-secondary text-body rounded-3 p-3"><code>QUEUE_CONNECTION=database</code></pre>
-
-    <p class="text-secondary lh-lg">
-        در صورت استفاده از اتصال Database، ابتدا جدول موردنیاز صف را ایجاد کنید:
-    </p>
-
-    <pre class="bg-body-secondary text-body rounded-3 p-3"><code>php artisan make:queue-table
-php artisan migrate</code></pre>
-
-    <p class="text-secondary lh-lg">
-        سپس برای پردازش کارهای قرارگرفته در صف، دستور زیر را در یک ترمینال فعال اجرا کنید:
-    </p>
-
-    <pre class="bg-body-secondary text-body rounded-3 p-3"><code>php artisan queue:work</code></pre>
-
-    <p class="text-secondary lh-lg">
+    <div class="alert alert-warning" role="alert">
         در محیط Production نیز باید Queue Worker به‌صورت دائمی و با استفاده از ابزاری مانند Supervisor اجرا و مدیریت شود.
+    </div>
+    <p>
+        لاراول اتصال‌های دیگری مانند <code>redis</code> و <code>sync</code> را هم پشتیبانی می‌کند؛ تنظیم آن‌ها در <code>config/queue.php</code> قرار دارد.
     </p>
-</section>
 
-
-
-    <div class="border-top mt-5 pt-4 d-flex justify-content-between">
-        <a href="?page=introduction" data-page="introduction" class="btn py-2 px-4 small border">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m9 18 6-6-6-6" />
-            </svg>
-            معرفی
-        </a>
-        <a href="?page=configuration" data-page="configuration" class="btn py-2 px-4 small border">
-            پیکربندی
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m15 18-6-6 6-6" />
-            </svg>
-        </a>
+    <div class="mt-5 pt-4 border-top">
+        <nav class="pager row g-3" aria-label="صفحه‌های مستندات">
+            <div class="col-sm-6">
+                <a href="?page=introduction" data-page="introduction">
+                    <div class="d-flex align-items-center justify-content-start gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m9 18 6-6-6-6"></path>
+                        </svg>
+                        <small>قبلی</small>
+                    </div>
+                    معرفی
+                </a>
+            </div>
+            <div class="col-sm-6">
+                <a href="?page=configuration" data-page="configuration" class="text-sm-end">
+                    <div class="d-flex align-items-center justify-content-end gap-1">
+                        <small>بعدی</small>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m15 18-6-6 6-6"></path>
+                        </svg>
+                    </div>
+                    پیکربندی
+                </a>
+            </div>
+        </nav>
     </div>
 </div>
