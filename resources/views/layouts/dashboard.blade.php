@@ -9,6 +9,13 @@
     <link rel="shortcut icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
     @authkitVite(['resources/vendor/authkit/css/app.css', 'resources/vendor/authkit/js/app.js', 'resources/vendor/authkit/js/auth/logout.js'])
     @include('authkit::components.font')
+
+    <!-- جلوگیری از پرش تم -->
+    <script>
+        const htmlEl = document.documentElement;
+        const currentTheme = localStorage.getItem('authkit-theme') || 'light';
+        htmlEl.dataset.bsTheme = currentTheme;
+    </script>
 </head>
 
 <body>

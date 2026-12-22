@@ -9,7 +9,7 @@ function changeAuthkitTheme() {
     const newTheme = htmlEl.dataset.bsTheme === 'dark' ? 'light' : 'dark';
 
     htmlEl.dataset.bsTheme = newTheme;
-    localStorage.setItem('theme', newTheme);
+    localStorage.setItem('authkit-theme', newTheme);
 
     updateThemeIcon(newTheme);
 }
@@ -27,7 +27,7 @@ function updateThemeIcon(theme) {
 // -------------------------------------
 // Init Theme
 // -------------------------------------
-const currentTheme = localStorage.getItem('theme') || 'light';
+const currentTheme = localStorage.getItem('authkit-theme') || 'light';
 htmlEl.dataset.bsTheme = currentTheme;
 updateThemeIcon(currentTheme);
 
