@@ -20,7 +20,7 @@
             </div>
             <span id="password_error" class="d-block fw-medium text-danger fs-12 ms-1 mt-1 d-none"></span>
 
-            <button type="submit" class="submit-btn mt-20 rounded-3 fw-medium fs-14">تأیید و ادامه</button>
+            <button type="submit" class="submit-btn mt-30 rounded-3 fw-medium fs-14">تأیید و ادامه</button>
         </form>
 
         <form id="password-reset-link-form" action="{{ route('password.send-reset-link') }}" method="POST" class="mt-20 text-center">

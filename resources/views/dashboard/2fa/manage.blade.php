@@ -78,7 +78,7 @@
         <div class="card-footer bg-transparent text-end">
             <form id="regenerate-recovery-codes-form" action="{{ route('two-factor.recovery-code.regenerate') }}" method="POST">
                 @csrf
-                <button id="submit-regenerate-recovery-codes" type="submit" class="submit-btn rounded-3 fw-medium fs-13">تولید مجدد کدهای بازیابی</button>
+                <button id="submit-regenerate-recovery-codes" type="submit" class="submit-btn rounded-4 fw-medium fs-13">تولید مجدد کدهای بازیابی</button>
             </form>
         </div>
     </div>
@@ -89,7 +89,7 @@
     <!-- --------------------------------------- -->
     <!-- Two-Factor Authentication Status -->
     <!-- --------------------------------------- -->
-    <div class="card bg-body-secondary rounded-4 mb-35">
+    <div class="card bg-body-secondary rounded-4 mt-35">
 
         <!-- --------------------------------------- -->
         <!-- Card Header -->
@@ -120,7 +120,7 @@
         <div class="card-footer bg-transparent text-end">
             <form id="disable-two-factor-form" action="{{ route('two-factor.disable') }}" method="POST">
                 @csrf
-                <button id="submit-disable-two-factor" type="submit" class="submit-btn rounded-3 fw-medium fs-13">غیرفعال‌سازی تأیید دو مرحله‌ای</button>
+                <button id="submit-disable-two-factor" type="submit" class="submit-btn rounded-4 fw-medium fs-13">غیرفعال‌سازی تأیید دو مرحله‌ای</button>
             </form>
         </div>
     </div>
